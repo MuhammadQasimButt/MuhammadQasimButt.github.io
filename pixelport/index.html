@@ -96,6 +96,30 @@ header.top{position:sticky;top:0;z-index:10;background:rgba(11,16,38,.92);backdr
 @media (max-width:420px){.art-cap{font-size:10.5px}}
 .blink{animation:blink 1.6s steps(1) infinite}
 @keyframes blink{50%{opacity:.15}}
+/* how it works pictures */
+.flow{display:grid;grid-template-columns:1fr;justify-items:center;gap:8px}
+.flow .node{width:100%;max-width:520px;text-align:center;justify-items:center}
+.engines{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;width:100%}
+.node,.eng{padding:22px;display:grid;gap:10px;align-content:start}
+.node p,.eng p{color:var(--ink2);font-size:14px}
+.node.good{background:var(--panel2)}
+.sp{display:block;width:100%;max-width:170px;height:auto;image-rendering:pixelated}
+.sp.wide{max-width:none;margin:14px 0 4px}
+.arrow svg{width:28px;height:28px;margin:auto;transform:rotate(90deg)}
+@media (max-width:860px){.engines{grid-template-columns:1fr}}
+.sub{margin:56px 0 20px;font-size:24px}
+.frames{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.frames li{padding:16px;display:grid;gap:8px;align-content:start}
+.frames .sp{max-width:none}
+.frames b{font:600 17px/1.25 var(--display)}
+.frames span{color:var(--ink2);font-size:14px}
+@media (max-width:960px){.frames{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.frames{grid-template-columns:1fr}}
+.note2{color:var(--ink3);font-size:13px;margin-top:16px}
+.chart{padding:24px}
+.legend{display:grid;gap:6px;color:var(--ink2);font-size:13px}
+.legend i{display:inline-block;width:14px;height:4px;margin-right:10px;vertical-align:middle}
+#units .two{align-items:center}
 /* moving art: steps() keeps every move on whole pixels */
 .a-wb,.a-rb,.a-fb{opacity:0}
 .a-wa{animation:pp-on 1.4s steps(1) infinite}.a-wb{animation:pp-off 1.4s steps(1) infinite}
@@ -208,13 +232,14 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
       <div>
         <span class="chip">A community WPIXA pool · <span class="nw">Hive-Engine</span></span>
         <h1 style="margin-top:18px">A harbor for the <span class="hl">pixel world's</span> token.</h1>
-        <p class="lead">Pixel Port pools WPIXA together and puts it to work on every WPIXA pool and on the order book. Each gain raises what every unit is worth, for everyone in the port.</p>
+        <p class="lead">Pixel Port pools WPIXA together, trades it through every WPIXA pool and on the order book, and adds liquidity that earns swap fees. Each gain raises what every unit is worth, for everyone in the port.</p>
         <div class="cta">
           <a class="btn" href="#how">See how it works</a>
           <a class="btn ghost" href="#safe">The safeguards</a>
         </div>
         <ul class="facts">
           <li>Open to everyone</li>
+          <li>Pools, order book and liquidity</li>
           <li>Unit worth grows with every gain</li>
           <li>Never buys back at a loss</li>
           <li>Every move on-chain</li>
@@ -273,25 +298,36 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 <section id="what" style="padding-top:0">
   <div class="wrap">
     <div class="head">
-      <span class="chip">What it does</span>
-      <h2>One engine, two docks: the pools and the book.</h2>
-      <p class="lead">Pixel Port works every WPIXA pool and the order book together, the way a harbor master works both the pier and the market square. The exact rules stay ours; here's what they add up to.</p>
+      <span class="chip">Under the hood</span>
+      <h2>One pool of WPIXA, three ways to work.</h2>
+      <p class="lead">Your side is simple: deposit, hold units, withdraw. Behind it, the port trades WPIXA through the pools and on the order book, and adds liquidity to the pools. Every gain flows back into what each unit is worth. The exact rules stay ours; here's what they add up to.</p>
     </div>
-    <div class="cards">
-      <div class="pxbox card">
-        <svg class="icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="7" width="12" height="5" fill="#17506f"/><rect x="1" y="8" width="3" height="1" fill="#5fd3c4"/><rect x="6" y="10" width="4" height="1" fill="#5fd3c4"/><rect x="2" y="2" width="3" height="3" fill="#ffd25e"/><rect x="7" y="1" width="3" height="3" fill="#ff7ab0"/><rect x="5" y="3" width="2" height="1" fill="#f4f1e8"/></svg>
-        <h3>Every WPIXA pool, one by one</h3>
-        <p>Each pool linked with WPIXA is checked on its own: how deep it is, how it moved, and whether liquidity is arriving or leaving.</p>
+    <div class="flow">
+      <div class="pxbox node"><span class="chip">You</span><h3>Deposit WPIXA</h3><p>It becomes units at what a unit is worth right then.</p></div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="0" y="3" width="6" height="2" fill="#ffd25e"/><rect x="4" y="1" width="2" height="6" fill="#ffd25e"/><rect x="6" y="2" width="1" height="4" fill="#ffd25e"/><rect x="7" y="3" width="1" height="2" fill="#ffd25e"/></svg></div>
+      <div class="engines">
+        <div class="pxbox eng"><svg class="sp" data-sp="swap" role="img" aria-label="A WPIXA coin and a HIVE coin swapping over pool water"></svg><h3>Pool trading</h3><p>Every pool linked with WPIXA, checked one by one. When buyers push a pool's price up, the port sells a small slice into it, and buys back once it settles.</p></div>
+        <div class="pxbox eng"><svg class="sp" data-sp="stall" role="img" aria-label="A market stall with WPIXA coins and a price tag"></svg><h3>Order-book trading</h3><p>An offer waits on the book a little above the pool price, and a patient bid buys back below what it sold for.</p></div>
+        <div class="pxbox eng"><svg class="sp" data-sp="lp" role="img" aria-label="WPIXA and HIVE coins dropping into a pool, with fee sparkles rising"></svg><h3>Liquidity</h3><p>Part of every gain goes into the WPIXA pools as liquidity. It earns a share of every swap's fee, and a deeper pool makes every trade steadier.</p></div>
       </div>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="0" y="3" width="6" height="2" fill="#ffd25e"/><rect x="4" y="1" width="2" height="6" fill="#ffd25e"/><rect x="6" y="2" width="1" height="4" fill="#ffd25e"/><rect x="7" y="3" width="1" height="2" fill="#ffd25e"/></svg></div>
+      <div class="pxbox node good"><span class="chip">Everyone</span><h3>Unit worth goes up</h3><p>The extra WPIXA from each round trip is shared by every unit.</p></div>
+    </div>
+
+    <h3 class="sub">A round trip, frame by frame</h3>
+    <ol class="frames">
+      <li class="pxbox"><svg class="sp" data-sp="rt1" role="img" aria-label="Price line climbing"></svg><b>1. Buyers push the price up</b><span>Someone buys and the price climbs above its usual level.</span></li>
+      <li class="pxbox"><svg class="sp" data-sp="rt2" role="img" aria-label="Pink sell marker at the top"></svg><b>2. The port sells a slice</b><span>Example: 10 WPIXA sold for 8.8 HIVE near the top.</span></li>
+      <li class="pxbox"><svg class="sp" data-sp="rt3" role="img" aria-label="Price line falling back"></svg><b>3. The price settles back</b><span>The port waits. It never chases the price.</span></li>
+      <li class="pxbox"><svg class="sp" data-sp="rt4" role="img" aria-label="Teal buy marker at the bottom"></svg><b>4. It buys back cheaper</b><span>The same 8.8 HIVE brings home 10.3 WPIXA: +0.3 for the port's units.</span></li>
+    </ol>
+    <p class="note2">Example numbers, not a forecast. On quiet days nothing happens; gains only come when someone actually moves the price.</p>
+
+    <div class="cards" style="margin-top:56px">
       <div class="pxbox card">
-        <svg class="icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="2" width="10" height="8" fill="#ffd25e"/><rect x="1" y="9" width="10" height="1" fill="#c99a1e"/><rect x="3" y="4" width="6" height="1" fill="#0b1026"/><rect x="3" y="6" width="4" height="1" fill="#0b1026"/></svg>
-        <h3>Keeps the book open</h3>
-        <p>An offer waits on the order book near the pool price, so someone who wants WPIXA never meets an empty shelf.</p>
-      </div>
-      <div class="pxbox card">
-        <svg class="icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="1" width="1" height="5" fill="#ff7ab0"/><rect x="2" y="2" width="1" height="3" fill="#ff7ab0"/><rect x="1" y="3" width="1" height="1" fill="#ff7ab0"/><rect x="4" y="3" width="6" height="1" fill="#ff7ab0"/><rect x="9" y="3" width="2" height="6" fill="#ff7ab0"/><rect x="2" y="8" width="9" height="2" fill="#ff7ab0"/></svg>
-        <h3>Buys back patiently</h3>
-        <p>When buyers pay up, the port sells a little. When the price settles, it buys back for less, never at a loss. Each round trip ends with more WPIXA.</p>
+        <svg class="icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="1" width="6" height="1" fill="#5fd3c4"/><rect x="2" y="2" width="8" height="8" fill="#5fd3c4"/><rect x="1" y="3" width="10" height="6" fill="#5fd3c4"/><rect x="3" y="10" width="6" height="1" fill="#5fd3c4"/><rect x="3" y="3" width="6" height="6" fill="#0b1026"/><rect x="2" y="4" width="8" height="4" fill="#0b1026"/><rect x="5" y="3" width="2" height="3" fill="#ffd25e"/><rect x="6" y="5" width="2" height="1" fill="#ffd25e"/><rect x="5" y="5" width="1" height="1" fill="#ffd25e"/></svg>
+        <h3>Awake every minute</h3>
+        <p>It looks at the pools and the book every minute, day and night, and makes at most one careful move at a time.</p>
       </div>
       <div class="pxbox card">
         <svg class="icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="8" width="2" height="3" fill="#5fd3c4"/><rect x="4" y="6" width="2" height="5" fill="#5fd3c4"/><rect x="7" y="4" width="2" height="7" fill="#5fd3c4"/><rect x="10" y="1" width="1" height="10" fill="#ffd25e"/><rect x="9" y="2" width="3" height="1" fill="#ffd25e"/></svg>
@@ -299,14 +335,9 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
         <p>The extra WPIXA belongs to everyone in the port, in proportion to their units. Nobody gets lucky with timing at someone else's cost.</p>
       </div>
       <div class="pxbox card">
-        <svg class="icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="1" width="6" height="1" fill="#5fd3c4"/><rect x="2" y="2" width="8" height="8" fill="#5fd3c4"/><rect x="1" y="3" width="10" height="6" fill="#5fd3c4"/><rect x="3" y="10" width="6" height="1" fill="#5fd3c4"/><rect x="3" y="3" width="6" height="6" fill="#0b1026"/><rect x="2" y="4" width="8" height="4" fill="#0b1026"/><rect x="5" y="3" width="2" height="3" fill="#ffd25e"/><rect x="6" y="5" width="2" height="1" fill="#ffd25e"/><rect x="5" y="5" width="1" height="1" fill="#ffd25e"/></svg>
-        <h3>Awake every minute</h3>
-        <p>It looks at the market every minute, day and night, and makes at most one careful move at a time.</p>
-      </div>
-      <div class="pxbox card">
         <svg class="icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="3" width="4" height="4" fill="#5fd3c4"/><rect x="7" y="3" width="4" height="4" fill="#5fd3c4"/><rect x="5" y="4" width="2" height="2" fill="#f4f1e8"/><rect x="2" y="8" width="8" height="1" fill="#8790b5"/><rect x="3" y="10" width="6" height="1" fill="#8790b5"/></svg>
         <h3>Open books</h3>
-        <p>Every deposit, order, swap and payout is a public transaction on Hive-Engine. Anyone can check what the port did.</p>
+        <p>Every deposit, order, swap, liquidity add and payout is a public transaction on Hive-Engine. Anyone can check what the port did.</p>
       </div>
     </div>
   </div>
@@ -330,17 +361,26 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 
 <section id="units">
   <div class="wrap two">
-    <div class="head" style="margin:0">
-      <span class="chip">Units, simply</span>
-      <h2>Your units stay put. Their value climbs.</h2>
+    <div>
+      <div class="head" style="margin-bottom:24px">
+        <span class="chip">Units, simply</span>
+        <h2>Your units stay put. Their value climbs.</h2>
+      </div>
+      <div class="pxbox side good">
+        <ul>
+          <li>Everything is counted in WPIXA, so a unit's worth only rises when the port books a gain.</li>
+          <li>Your share of the port changes only when people join or leave.</li>
+          <li>Bonus units while you stay: joining and leaving fees go into a port reserve that's shared as bonus units with the people who stay.</li>
+          <li>When you leave, your units turn back into WPIXA at what they're worth at that moment.</li>
+          <li>The same rules for everyone, including the operator's own WPIXA.</li>
+        </ul>
+      </div>
     </div>
-    <div class="pxbox side good">
-      <ul>
-        <li>Everything is counted in WPIXA, so a unit's worth only rises when the port books a gain.</li>
-        <li>Your share of the port changes only when people join or leave.</li>
-        <li>When you leave, your units turn back into WPIXA at what they're worth at that moment.</li>
-        <li>The same rules for everyone, including the operator's own WPIXA.</li>
-      </ul>
+    <div class="pxbox chart">
+      <span class="chip">What one unit is worth</span>
+      <svg class="sp wide" data-sp="units" role="img" aria-label="A gold line stepping up after each gain, next to a flat dotted line"></svg>
+      <div class="legend"><span><i style="background:var(--gold)"></i>One Pixel Port unit, a step up after each gain</span><span><i style="background:var(--ink3)"></i>The same WPIXA left in a wallet</span></div>
+      <p class="note2">Illustration, not real data.</p>
     </div>
   </div>
 </section>
@@ -372,7 +412,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
     <div class="faq">
       <details><summary>Is Pixel Port part of Pixagram?</summary><p>No. Pixel Port is an independent community pool run by @dlmmqb, a Pixagram user who wants the world's market to be busy. It isn't run, endorsed or backed by the Pixagram team.</p></details>
       <details><summary>Who can join?</summary><p>Anyone with WPIXA on Hive-Engine. Deposits open soon; the port's account and its few house rules are announced on Hive by @dlmmqb first.</p></details>
-      <details><summary>How does it make money?</summary><p>Prices in the pools swing up and down. The port sells a little when buyers push the price up and buys back when it comes down, so more WPIXA comes home than went out. That extra raises what every unit is worth.</p></details>
+      <details><summary>How does it make money?</summary><p>WPIXA prices swing up and down, in the pools and on the order book. The port sells a little when buyers push the price up and buys back when it comes down, so more WPIXA comes home than went out. The port's liquidity in the pools also earns a share of every swap's fee. Both raise what every unit is worth.</p></details>
       <details><summary>How do I leave?</summary><p>Whenever you like. Your units turn back into WPIXA at what they're worth at that moment. If part of the port is in HIVE right after a rise, you get what's on hand at once and the rest follows as WPIXA is bought back.</p></details>
       <details><summary>Can I lose WPIXA?</summary><p>Every market carries risk. The port never closes a trade at a loss, but WPIXA it has sold can stay out for a while if the price keeps rising, and WPIXA's own price can fall. Only put in what you're happy to leave working.</p></details>
       <details><summary>Why don't you publish the exact rules?</summary><p>The broad rules are on this page, and every move is public on-chain. The exact trading numbers stay private so nobody can trade against the port.</p></details>
@@ -420,6 +460,16 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
     g('a-s1', runs(D.s1)) + g('a-s2', runs(D.s2)) + g('a-s3', runs(D.s3)) + g('a-beam', beam()) + g('a-lamp', R(172, 17, 8, 3, '#ffe9a8')) +
     g('a-c1', coin(84, 86)) + g('a-c2', coin(140, 92)) + g('a-c3', coin(70, 98)) +
     g('a-drift', g('a-bob', runs(D.boat) + g('a-fa', R(122, 37, 6, 3, '#ff7ab0')) + g('a-fb', R(122, 37, 5, 1, '#ff7ab0') + R(122, 38, 6, 1, '#ff7ab0') + R(123, 39, 4, 1, '#ff7ab0'))));
+})();
+// small pictures for "how it works": same idea, one palette per picture
+(function () {
+  var SP = {"stall":["32 24","ffd25e,c99a1e,8790b5,0b1026,ff7ab0,e0504a,5fd3c4,f4f1e8,c98b3c,a96f2a","|f32|e4h4e4h4e4h4e4h4|e4h4e4h4e4h4e4h4|e4h4e4h4e4h4e4h4|e4h4e4h4e4h4e4h4|e4h4e4h4e4h4e4h4|_e2_2h2_2e2_2h2_2e2_2h2_2ce_2h2|_2j2_21c_2j2|_2j2_19g5j2|_2j2_5a4_3a4_2g6j2|_2j2_4a2d2ab_a2d2ab_gd4gj2|_2j2_4a2dadb_a2dadb_g6j2|_2j2_4a2d2ab_a2d2ab_g6j2|_2j2_4a2da2b_a2da2b_7j2|_2j2_5b4_3b4_8j2|_i30|_i30|_i30|_j30|_4j2_20j2|_4j2_20j2|_4j2_20j2|_4j2_20j2"],"swap":["32 24","ffd25e,c99a1e,0b1026,17506f,1f6a86,5fd3c4,f4f1e8","||||_18g|_19g|_4a4_3g10_3f4|_3a2c2ab_10g_3f2cfce|_3a2cacb_9g_4f2c3e|_3a2c2ab_4g_9f2cfce|_3a2ca2b_3g_10f2cfce|_4b4_3g10_3e4|_12g|_13g|_6b_19e|_6b_19e|_6b_19e|d32|d32|de2d3e2d3e2d3e2d3e2d3e2d3e|d32|d32|d3e2d3e2d3e2d3e2d3e2d3e2d2|d32"],"lp":["32 24","ffd25e,c99a1e,0b1026,2a3768,17506f,1f6a86,5fd3c4,f4f1e8","|||_10a4_11a|_9a2c2ab_9aha|_9a2cacb_10a|_9a2c2ab|_9a2ca2b_3g4_6a|_4a_5b4_3g2cgcf_4aha|_3aha_11g2c3f_5a|_4a_12g2cgcf|_17g2cgcf|_18f4||d2e28d2|d2e28d2|d2ef2e2f2e2f2e2f2e2f2e2f2e2f2ed2|d2e28d2|d2e28d2|d2e2a8eg8e9d2|d2e2a8eg8ea6e2d2|d2e2a8eg8ea6e2d2|d2e2b8ef8eb6e2d2|d32"],"rt1":["64 26","ffd25e,2a3768,f4f1e8","|||b|||_28a|b_26a_a||_26c|_24c2|b_22c|_21c2|_19c2|_16c3|b_5c10|_2c4|||b||||b_3b_3b_3b_3b_3b_3b_3b_3b_3b_3b_3b_3b_3b_3b_3b"],"rt2":["64 26","2a3768,ff7ab0,f4f1e8","||_31b3|a_30b3|_31b3|_32b|_31c2|a_29c|_27c3|_26c|_24c2|a_22c|_21c2|_19c2|_16c3|a_5c10|_2c4|||a||||a_3a_3a_3a_3a_3a_3a_3a_3a_3a_3a_3a_3a_3a_3a_3a"],"rt3":["64 26","2a3768,ff7ab0,f4f1e8","||_31b3|a_30b3|_31b3|_32b|_31c3|a_29c_3c|_27c3_5c3|_26c_11c|_24c2_13c|a_22c_16c|_21c2_18c2|_19c2_22c|_16c3_25c2|a_5c10_30c|_2c4_41c3|_50c||a_49a||_50a||a_3a_3a_3a_3a_3a_3a_3a_3a_3a_3a_3a_3a_a_a_3a_3a"],"rt4":["64 26","2a3768,ff7ab0,5fd3c4,f4f1e8","||_31b3|a_30b3|_31b3|_32b|_31d3|a_29d_3d|_27d3_5d3|_26d_11d|_24d2_13d|a_22d_16d|_21d2_18d2|_19d2_22d|_16d3_25d2|a_5d10_30d|_2d4_41d3_9d4|_50d9|_50c|a_48c3|_49c3|_49c3||a_3a_3a_3a_3a_3a_3a_3a_3a_3a_3a_3a_3a_3a_3a_3a"],"units":["96 40","ffd25e,c99a1e,8790b5,2a3768","||||||_90a4|_90b4|_90a|_78a13|_78b12|_78a|_65a14|_65b13|_65a|_55a11|_55b10|_55a|_43a13|_43b12|_43a|_34a10|_34b9|_34a|_20a15|_20b14|_20a|_12a9|_12b8|_12a|_2a11_c_2c_2c_2c_2c_2c_2c_2c_2c_2c_2c_2c_2c_2c_2c_2c_2c_2c_2c_2c_2c_2c_2c_2c_2c_2c_2c|_2b10||||||d_5d_5d_5d_5d_5d_5d_5d_5d_5d_5d_5d_5d_5d_5d_5d"]};
+  document.querySelectorAll('svg[data-sp]').forEach(function (s) {
+    var o = SP[s.getAttribute('data-sp')]; if (!o) return; var p = o[1].split(','), out = [];
+    s.setAttribute('viewBox', '0 0 ' + o[0]); s.setAttribute('shape-rendering', 'crispEdges');
+    o[2].split('|').forEach(function (r, y) { var x = 0, m, re = /([a-z_])(\d*)/g; while ((m = re.exec(r))) { var n = +(m[2] || 1); if (m[1] !== '_') out.push('<rect x="' + x + '" y="' + y + '" width="' + n + '" height="1" fill="#' + p[m[1].charCodeAt(0) - 97] + '"/>'); x += n; } });
+    s.innerHTML = out.join('');
+  });
 })();
 // Live harbor log. Counts only. The engine link is added once it is ready; until then the page says so.
 (function () {
