@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pixel Port · A harbor for the pixel world's token</title>
+<meta name="description" content="Pixel Port keeps the market for the Pixagram world's token open around the clock: an offer always on the book, a deeper pool, and growth shared with everyone who docks.">
+<meta property="og:title" content="Pixel Port · A harbor for the pixel world's token">
+<meta property="og:description" content="An always-open market for PIXA holders: fair offers on the book, a deeper pool, growth shared with everyone who docks.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Pixel Port">
+<meta property="og:url" content="https://muhammadqasimbutt.github.io/pixelport/">
+<meta property="og:image" content="https://muhammadqasimbutt.github.io/pixelport/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pixel Port: a pixel-art harbor at night. A harbor for the pixel world's token.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='6' y='1' width='4' height='2' fill='%23e0504a'/%3E%3Crect x='5' y='3' width='6' height='3' fill='%23ffd25e'/%3E%3Crect x='6' y='6' width='4' height='2' fill='%23f4f1e8'/%3E%3Crect x='6' y='8' width='4' height='2' fill='%23e0504a'/%3E%3Crect x='5' y='10' width='6' height='2' fill='%23f4f1e8'/%3E%3Crect x='5' y='12' width='6' height='1' fill='%23e0504a'/%3E%3Crect x='2' y='13' width='12' height='2' fill='%235fd3c4'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0b1026">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Press+Start+2P&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0b1026; --night2:#111a3a; --deep:#18244d; --panel:#141d40; --panel2:#1b2752;
+  --ink:#f4f1e8; --ink2:#b9c0dc; --ink3:#8790b5;
+  --sea:#5fd3c4; --gold:#ffd25e; --pink:#ff7ab0; --red:#e0504a; --wood:#c98b3c;
+  --line:#2a3768; --px:4px;
+  --display:'Pixelify Sans', 'Courier New', monospace;
+  --chip:'Press Start 2P', 'Courier New', monospace;
+  --body:'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--ink);font:400 16px/1.65 var(--body)}
+img,svg{display:block;max-width:100%}
+a{color:var(--sea);text-underline-offset:3px}
+a:hover{color:var(--gold)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+@media (max-width:600px){.wrap{padding:0 16px}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* pixel frames: stepped corners made of box-shadows, no rounded corners anywhere */
+.pxbox{position:relative;background:var(--panel);
+  box-shadow: 0 calc(-1*var(--px)) 0 0 var(--line), 0 var(--px) 0 0 var(--line), calc(-1*var(--px)) 0 0 0 var(--line), var(--px) 0 0 0 var(--line);
+  margin:var(--px)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:400 12px/1.5 var(--chip);letter-spacing:.02em;text-decoration:none;text-align:center;justify-content:center;
+  padding:16px 20px;color:var(--night);background:var(--gold);margin:4px;
+  box-shadow:0 -4px 0 0 var(--gold),0 4px 0 0 #c99a1e,-4px 0 0 0 var(--gold),4px 0 0 0 var(--gold),inset 0 -4px 0 0 #e0b43e;transition:transform .08s steps(2)}
+.btn:hover{color:var(--night);transform:translateY(-2px)}
+.btn:active{transform:translateY(2px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:0 -4px 0 0 var(--ink3),0 4px 0 0 var(--ink3),-4px 0 0 0 var(--ink3),4px 0 0 0 var(--ink3)}
+.btn.ghost:hover{color:var(--gold)}
+.chip{font:400 10px/1.6 var(--chip);letter-spacing:.04em;text-transform:uppercase;color:var(--sea)}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:.01em;line-height:1.1;margin:0}
+h2{font-size:clamp(30px,4.4vw,46px)}
+h3{font-size:22px}
+p{margin:0}
+.lead{color:var(--ink2);font-size:17px;max-width:62ch}
+section{padding:88px 0}
+@media (max-width:600px){section{padding:64px 0}}
+.head{display:grid;gap:14px;margin-bottom:40px;max-width:760px}
+
+/* nav */
+header.top{position:sticky;top:0;z-index:10;background:rgba(11,16,38,.92);backdrop-filter:blur(6px);border-bottom:4px solid var(--night2)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font:700 22px/1 var(--display)}
+.brand svg{width:32px;height:32px}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav ul a{color:var(--ink2);text-decoration:none;font:400 15px/1 var(--display)}
+.nav ul a:hover{color:var(--gold)}
+.nav .btn{padding:12px 14px;font-size:10px}
+@media (max-width:860px){.nav ul{display:none}}
+
+/* hero */
+.hero{padding:56px 0 0;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:48px;align-items:center}
+@media (max-width:960px){.hero-grid{grid-template-columns:1fr;gap:36px}}
+.hero h1{font-size:clamp(38px,4.9vw,60px)}
+.hero h1 .hl{color:var(--gold)}
+.hero .lead{margin:22px 0 30px;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:14px 18px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;padding:0;list-style:none;color:var(--ink2);font-size:14px}
+.facts li{display:flex;align-items:center;gap:10px}
+.facts li::before{content:"";width:8px;height:8px;background:var(--sea);box-shadow:2px 2px 0 var(--night2)}
+.art-frame{padding:8px;background:var(--night2)}
+.art{width:100%;height:auto;image-rendering:pixelated}
+.art-cap{display:flex;justify-content:space-between;gap:12px;padding:12px 6px 2px;color:var(--ink3);font-size:12px}
+.blink{animation:blink 1.6s steps(1) infinite}
+@keyframes blink{50%{opacity:.15}}
+
+/* status strip */
+.log{margin-top:72px}
+.log .pxbox{display:grid;grid-template-columns:auto repeat(3,1fr);align-items:stretch}
+.log .cell{padding:20px 22px;border-left:4px solid var(--night2)}
+.log .cell:first-child{border-left:0;display:flex;gap:14px;align-items:center}
+.log .lamp{width:14px;height:14px;background:var(--ink3);box-shadow:0 0 0 4px var(--night2)}
+.log .lamp.on{background:var(--sea);animation:blink 2s steps(1) infinite}
+.log .lamp.wait{background:var(--gold)}
+.log .k{font:400 9px/1.6 var(--chip);color:var(--ink3);text-transform:uppercase;letter-spacing:.04em}
+.log .v{font:700 26px/1.15 var(--display);margin-top:6px}
+.log .note{color:var(--ink3);font-size:13px;margin-top:14px}
+@media (max-width:860px){.log .pxbox{grid-template-columns:1fr 1fr}.log .cell:first-child{grid-column:1/-1}.log .cell:nth-child(2){border-left:0}.log .cell{border-top:4px solid var(--night2)}.log .cell:first-child{border-top:0}}
+
+/* problem / solution */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+.side{padding:28px}
+.side h3{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.side ul{list-style:none;margin:0;padding:0;display:grid;gap:12px;color:var(--ink2)}
+.side li{display:grid;grid-template-columns:18px 1fr;gap:12px}
+.side li::before{content:"";width:10px;height:10px;margin-top:8px;background:var(--red)}
+.side.good li::before{background:var(--sea)}
+.side .tag{font:400 9px/1 var(--chip);padding:8px 10px;background:var(--night2);color:var(--ink3)}
+.side.good .tag{background:var(--sea);color:var(--night)}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+@media (max-width:960px){.cards{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.cards{grid-template-columns:1fr}}
+.card{padding:26px 24px 28px;display:grid;gap:12px;align-content:start}
+.card p{color:var(--ink2);font-size:15px}
+.icon{width:48px;height:48px;image-rendering:pixelated}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:s}
+@media (max-width:960px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.steps{grid-template-columns:1fr}}
+.step{padding:24px;display:grid;gap:10px;align-content:start}
+.step .n{font:400 14px/1 var(--chip);color:var(--night);background:var(--gold);width:40px;height:40px;display:grid;place-items:center;box-shadow:4px 4px 0 var(--night2)}
+.step p{color:var(--ink2);font-size:15px}
+
+/* world band */
+.world{background:var(--night2);border-top:4px solid var(--line);border-bottom:4px solid var(--line)}
+.world .two{align-items:center}
+.tokens{display:flex;flex-wrap:wrap;gap:12px}
+.tok{font:400 11px/1 var(--chip);padding:14px 16px;background:var(--panel2);color:var(--ink);box-shadow:4px 4px 0 var(--night)}
+.tok.now{background:var(--pink);color:var(--night)}
+.tok.next{color:var(--ink3);border:2px dashed var(--ink3);background:transparent;box-shadow:none}
+
+/* faq */
+.faq{display:grid;gap:16px;max-width:860px}
+details{background:var(--panel);box-shadow:0 0 0 4px var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 56px 20px 22px;font:600 19px/1.3 var(--display);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);font:400 14px/1 var(--chip);color:var(--gold)}
+details[open] summary::after{content:"-"}
+details p{padding:0 22px 22px;color:var(--ink2)}
+
+/* join */
+.join{text-align:center}
+.join .pxbox{padding:56px 28px;display:grid;justify-items:center;gap:18px;background:linear-gradient(var(--panel2),var(--panel))}
+.join .lead{margin:0 auto}
+
+footer{padding:40px 0 56px;color:var(--ink3);font-size:13px;border-top:4px solid var(--night2)}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Pixel Port home">
+      <svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="6" y="1" width="4" height="2" fill="#e0504a"/><rect x="5" y="3" width="6" height="3" fill="#ffd25e"/><rect x="4" y="3" width="1" height="3" fill="#f4f1e8"/><rect x="11" y="3" width="1" height="3" fill="#f4f1e8"/><rect x="6" y="6" width="4" height="2" fill="#f4f1e8"/><rect x="6" y="8" width="4" height="2" fill="#e0504a"/><rect x="5" y="10" width="6" height="2" fill="#f4f1e8"/><rect x="5" y="12" width="6" height="1" fill="#e0504a"/><rect x="2" y="13" width="12" height="2" fill="#5fd3c4"/></svg>
+      Pixel Port
+    </a>
+    <ul>
+      <li><a href="#why">Why</a></li>
+      <li><a href="#what">What it does</a></li>
+      <li><a href="#how">Docking</a></li>
+      <li><a href="#safe">Safeguards</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn" href="https://peakd.com/@dlmmqb" rel="noopener">Dock with us</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="chip">An independent harbor · Hive-Engine</span>
+        <h1 style="margin-top:18px">A harbor for the <span class="hl">pixel world's</span> token.</h1>
+        <p class="lead">Pixel Port keeps the market for the Pixagram world's token open around the clock. There is always a fair offer on the book, the pool keeps getting deeper, and the growth is shared with everyone who docks.</p>
+        <div class="cta">
+          <a class="btn" href="#how">See how docking works</a>
+          <a class="btn ghost" href="#safe">The safeguards</a>
+        </div>
+        <ul class="facts">
+          <li>Awake every minute</li>
+          <li>Never buys back at a loss</li>
+          <li>Part of every win deepens the pool</li>
+          <li>Every move on-chain</li>
+        </ul>
+      </div>
+      <div>
+        <div class="pxbox art-frame">
+          <svg class="art" id="art" viewBox="0 0 192 108" shape-rendering="crispEdges" role="img" aria-label="Pixel art: a harbor at night with a lighthouse, a dock with crates and a boat with a pink sail"></svg>
+          <div class="art-cap"><span>Harbor at night, 1 px = 1 pixel</span><span class="blink">● lamp lit</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="log" aria-live="polite">
+      <div class="pxbox">
+        <div class="cell"><span class="lamp wait" id="lamp"></span><div><div class="k">Harbor log</div><div class="v" id="st">Lamp being lit</div></div></div>
+        <div class="cell"><div class="k">Offer on the book</div><div class="v" id="book">·</div></div>
+        <div class="cell"><div class="k">Round trips closed</div><div class="v" id="trips">·</div></div>
+        <div class="cell"><div class="k">Pool health</div><div class="v" id="pool">·</div></div>
+      </div>
+      <p class="note" id="lognote">Live numbers from the engine arrive here soon. Counts only: no balances, no accounts and no rules are ever shown.</p>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="head">
+      <span class="chip">The problem</span>
+      <h2>Quiet markets make every pixel harder to trade.</h2>
+      <p class="lead">When the book is empty and the pool is thin, a holder who wants to sell finds nobody, and a buyer pays a jump in price for a small order. A world full of creators deserves a market that is awake.</p>
+    </div>
+    <div class="two">
+      <div class="pxbox side">
+        <h3>A quiet harbor <span class="tag">Today</span></h3>
+        <ul>
+          <li>No offers waiting on the order book</li>
+          <li>A small pool, so prices jump on small trades</li>
+          <li>Liquidity can leave overnight</li>
+          <li>Rewards sit still instead of finding a fair price</li>
+        </ul>
+      </div>
+      <div class="pxbox side good">
+        <h3>With Pixel Port <span class="tag">Docked</span></h3>
+        <ul>
+          <li>An offer near the pool price, around the clock</li>
+          <li>The pool grows a little with every win</li>
+          <li>Patient buy-backs that steady the price</li>
+          <li>Holders always have somewhere to trade</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="what" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <span class="chip">What it does</span>
+      <h2>One engine, two docks: the pool and the book.</h2>
+      <p class="lead">Pixel Port works the liquidity pool and the order book together, the way a harbor master works both the pier and the market square. The exact rules stay ours; here's what they add up to.</p>
+    </div>
+    <div class="cards">
+      <div class="pxbox card">
+        <svg class="icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="2" width="10" height="8" fill="#ffd25e"/><rect x="1" y="9" width="10" height="1" fill="#c99a1e"/><rect x="3" y="4" width="6" height="1" fill="#0b1026"/><rect x="3" y="6" width="4" height="1" fill="#0b1026"/></svg>
+        <h3>Keeps the book open</h3>
+        <p>An offer always waits near the pool price, so someone who wants the token never meets an empty shelf.</p>
+      </div>
+      <div class="pxbox card">
+        <svg class="icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="7" width="12" height="5" fill="#17506f"/><rect x="1" y="8" width="3" height="1" fill="#5fd3c4"/><rect x="6" y="10" width="4" height="1" fill="#5fd3c4"/><rect x="5" y="1" width="2" height="5" fill="#5fd3c4"/><rect x="3" y="3" width="6" height="1" fill="#5fd3c4"/></svg>
+        <h3>Deepens the pool</h3>
+        <p>A share of every win goes back into the pool as liquidity that stays. A deeper pool means steadier prices for everyone.</p>
+      </div>
+      <div class="pxbox card">
+        <svg class="icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="2" width="8" height="8" fill="#ff7ab0"/><rect x="4" y="4" width="2" height="5" fill="#0b1026"/><rect x="6" y="4" width="2" height="1" fill="#0b1026"/><rect x="8" y="5" width="1" height="1" fill="#0b1026"/><rect x="6" y="6" width="2" height="1" fill="#0b1026"/></svg>
+        <h3>Buys back patiently</h3>
+        <p>When the price swings down, it buys back what it sold, and only for less than it sold for. Swings turn into growth, never into losses.</p>
+      </div>
+      <div class="pxbox card">
+        <svg class="icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="1" width="10" height="10" fill="#141d40"/><rect x="5" y="2" width="2" height="5" fill="#ffd25e"/><rect x="5" y="5" width="4" height="2" fill="#ffd25e"/><rect x="1" y="1" width="10" height="1" fill="#2a3768"/><rect x="1" y="10" width="10" height="1" fill="#2a3768"/><rect x="1" y="1" width="1" height="10" fill="#2a3768"/><rect x="10" y="1" width="1" height="10" fill="#2a3768"/></svg>
+        <h3>Awake every minute</h3>
+        <p>It looks at the market every minute, day and night, and makes at most one careful move at a time.</p>
+      </div>
+      <div class="pxbox card">
+        <svg class="icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="5" width="8" height="6" fill="#c98b3c"/><rect x="2" y="5" width="8" height="1" fill="#a96f2a"/><rect x="3" y="7" width="6" height="1" fill="#a96f2a"/><rect x="4" y="1" width="4" height="4" fill="#f4f1e8"/><rect x="5" y="2" width="2" height="2" fill="#141d40"/></svg>
+        <h3>Shares the growth</h3>
+        <p>What the port earns is shared by rule: part to the people docked with it, part kept working, part into the pool.</p>
+      </div>
+      <div class="pxbox card">
+        <svg class="icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="3" width="4" height="4" fill="#5fd3c4"/><rect x="7" y="3" width="4" height="4" fill="#5fd3c4"/><rect x="5" y="4" width="2" height="2" fill="#f4f1e8"/><rect x="2" y="8" width="8" height="1" fill="#8790b5"/><rect x="3" y="10" width="6" height="1" fill="#8790b5"/></svg>
+        <h3>Open books</h3>
+        <p>Every order, swap and payout is a public transaction on Hive-Engine. Anyone can check what the port did.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="world">
+  <div class="wrap">
+    <div class="head">
+      <span class="chip">Docking</span>
+      <h2>Bring your tokens in four steps.</h2>
+      <p class="lead">Berths open a few at a time, so every holder gets looked after properly. Rules for each berth are agreed before you dock.</p>
+    </div>
+    <div class="steps">
+      <div class="pxbox step"><span class="n">1</span><h3>Say hello</h3><p>Message @dlmmqb on Hive. Tell him a little about you and how many tokens you'd like to put to work.</p></div>
+      <div class="pxbox step"><span class="n">2</span><h3>Agree your berth</h3><p>You'll get the rules for your berth in writing: how your share of the growth works and how you leave.</p></div>
+      <div class="pxbox step"><span class="n">3</span><h3>Dock your tokens</h3><p>Once your berth is ready, send your tokens to the port. From then on they work the market, on the book and in the pool.</p></div>
+      <div class="pxbox step"><span class="n">4</span><h3>Watch it grow</h3><p>Your share of each win is counted, and your berth's rules decide how it's paid. Every move can be checked on-chain.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="safe">
+  <div class="wrap">
+    <div class="head">
+      <span class="chip">Safeguards</span>
+      <h2>Built for the nights when the water drops.</h2>
+      <p class="lead">Small pools can empty in a single transaction. Pixel Port was built expecting that, and it has already sat one out calmly.</p>
+    </div>
+    <div class="cards">
+      <div class="pxbox card"><h3>Stays out of shallow water</h3><p>When the pool is too thin to trade safely, the port stops selling and only waits for buy-backs.</p></div>
+      <div class="pxbox card"><h3>Notices when liquidity leaves</h3><p>If a big liquidity provider pulls out, the port pulls its offers and pauses until the water settles.</p></div>
+      <div class="pxbox card"><h3>Only a small part at sea</h3><p>Only a small part of the port's tokens can ever be out on the market at once. The rest stays in harbor.</p></div>
+      <div class="pxbox card"><h3>Never sells back at a loss</h3><p>A buy-back happens only when it brings home more tokens than went out, after every fee.</p></div>
+      <div class="pxbox card"><h3>Gentle on the pool</h3><p>Every pool trade is cut small, so the port never shoves the price around or pays for its own splash.</p></div>
+      <div class="pxbox card"><h3>Tested before every change</h3><p>Every update has to pass a full set of automatic checks before it can go live. One failure, and nothing ships.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="head">
+      <span class="chip">Questions</span>
+      <h2>Asked at the pier.</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Is Pixel Port part of Pixagram?</summary><p>No. Pixel Port is an independent project run by @dlmmqb, a Pixagram user who wants the world's market to be busy. It isn't run, endorsed or backed by the Pixagram team.</p></details>
+      <details><summary>How does it make money?</summary><p>Prices in a pool swing up and down. The port sells a little when buyers push the price up and buys back when it comes down, so more tokens come home than went out. Those extra tokens are the growth it shares.</p></details>
+      <details><summary>Can I lose tokens?</summary><p>Every market carries risk. The port never closes a trade at a loss, but tokens it has sold can stay out at sea for a long time if the price keeps rising, and the token's own value can fall. Only dock what you're happy to leave working.</p></details>
+      <details><summary>How is the growth shared?</summary><p>Each berth has its own written rules, agreed before you dock. In every case part of the growth goes back into the pool, because a deeper pool helps the whole world.</p></details>
+      <details><summary>Why don't you publish the exact rules?</summary><p>The broad rules are on this page, and every move is public on-chain. The exact numbers stay private so nobody can trade against the port.</p></details>
+      <details><summary>Who can dock right now?</summary><p>Berths open a few at a time. Message @dlmmqb on Hive and you'll be told when one is free.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="join" style="padding-top:0">
+  <div class="wrap">
+    <div class="pxbox">
+      <span class="chip">Lamp's lit</span>
+      <h2>Bring your pixels into port.</h2>
+      <p class="lead">One message on Hive is enough to start. Say hello, and we'll find you a berth.</p>
+      <a class="btn" href="https://peakd.com/@dlmmqb" rel="noopener">Message @dlmmqb on Hive</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>Pixel Port · an independent harbor on Hive-Engine. Not affiliated with Pixagram.</span>
+    <span>Nothing here is financial advice. Trading tokens carries risk.</span>
+  </div>
+</footer>
+
+<script>
+// the harbor art: 192 x 108 pixels, stored as runs of colour and drawn as crisp squares
+(function () {
+  var pal = 'ffe9a8,5fd3c4,ff7ab0,ffb0d0,c98b3c,a96f2a,6b4a2f,8a6240,4a321f,ff7ab0,a8f0e4,efe6d0,ffd25e,f4f1e8,e0504a,4a321f,ffe9a8,f2cf6b,ffd25e,c99a1e,2a2f45,3a4060,0b1026,111a3a,18244d,213062,f6f1e3,d9cfb6,fff7d6,123c5a,17506f,1f6a86,5fd3c4'.split(','), rows = 'w192|w192|w192|w192|w54CwCw135|w101Cw42Cw4Cw42|w12Cw94Cw74Cw9|w61Cw58Cw71|w119C3w15Cw54|w18Cw11Cw80awawaw4Cw53o4w14|w29C3w80awawawawawaw19Cw31o4w14|w30Cw51Cw28awawawawawawawawaw44o8w12|w112awawawawawawawawawawawaw37o8w12|w63Cw47awawawawawawawawawawawawawawaw32o8w12|w44qw67awawawawawawawawawawawawawawawawawaw22n14w9|w41q7w63awawawawawawawawawawawawawawawawawawawawaw6Cw33|w31Cw7q11w62awawawawawawawawawawawawawawawawawawawawawawawaw12m10w11|w38q13w60awawawawawawawawawawawawawawawawawawawawawawawawawawaw7m10w11|wxwxwxwxwxwxwxwxwxwxwxwxwxwxwxwxwxwxwxq13xwxwxwxwxwxwxwxwxwxwxwxwxwxwxwxwxwxwxwxwxwxwxwxwxwxwxwxwxwxwxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxwm10w2xwxwxwxwx|x37q4r2q9x59axaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaCaxaxaxaxawm10wx10|x37q15x60axaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaCaCaxax5wm10wx10|x37q15x40Cx18axaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxax2Cx9w12x10|x36q17x59axaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxaxax16n14x9|x37q15x59axaxaxaxaxaxaxaCaxaxaxaxaxaxaxaxaxax26o8x12|x37q15x60axaxaxaxaxaxaxaxaxaxaxaxaxaxax31o8x12|x37q3rq6rq4x18Cx40axaxaxaxaxaxaxaxaxaxaxax38o8x12|x38q8rq4x18C3x40axaxaxaxaxaxaxaxax43o8x12|x38q13x19Cx40axaxaxaxaxax50n8x12|x39q11x24Cx37axaxax14Cx40n8x12|x22Cx18q7x88Cx4Cx30n8x12|x44qx127n9x5Cx5|x80Cx68Cx22n9x11|x172o9x11|x172o9x11|xyxyxyxyxyxyxyCyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyxyo9yxyxyxyxyxy|y76Cy95o9y11|y36Cy22v8y105o9y11|y24Cy35m6y12Cy43j6y44n9y11|y15Cy4Cy9Cy29m6y56j6y43n10y11|y26Cy33m6y27Cy28j6y19Cy23n10y11|y60m6y7Cy46p2y49n3w3n4y11|y62v2y56p2y49n3w3n4y11|y62v2y56p2y24Cy14Cy9o3w3o4y11|y62v2y37Cy18p2y49o3w3o4y11|y14f9y39v2y56p2Ay48o10y11|y14f2e6fy39v2y56p2Ay4Cy43o10y11|y14fefe5fy39v2y56p2A2y47o11y10|y14fe2fe4fy39v2y56p2B2y47n11y10|y14fe3fe3fy39v2y56p2A3y46n11y10|y14fe4fe2fy39v2y55Bp2A3y46n11y10|yzyzyzyzyzyx3fe5fefzyzyzyzyzyzyzyzyzyzyzyzyzyzyzyzyzyzyzyzv2yzyzyzyzyzyzyzyzyzyzyzyzyzyzyzyzyzyzyzyzyzyzyzyzyzyzyzyBp2A4yzyzyzyzyzyzyzyzyzyzyzyzyzyzyzyzyzyzyzyzyzyzyn11yzyzyzyzyz|z11x3f9z39v2z55Bp2A4z45n11z10|z10f18x2z32v2z54B2p2A5z44o11z10|z10f2e6f3e6fx2z32v2z54B2p2B5z44o11z10|z4x6fefe5f2efe5fmxz2k6z24v2z54B2p2A6z32u10o12z10|z4x6fe2fe4f2e2fe4fx2z2b6zd5z18v2z53B3p2A6z32u10o12z10|z4xmx4fe3fe3f2e3fe3fx2z2b6zc5z18v2z53B3p2A7z27v4u20v6z6|z4x6fe4fe2f2e4fe2fmxz2b6zc5z18v2z53B3p2A7z27v30z6|z4x6fe5fef2e5fefx2zxb6zc5z18v2z52B4p2A6c3z19u6v30u6|z4x3mx2f18x2zxb6zc5z4y12z2v2z14y6z18x6z6x2B4p2B6cBzcx6z12u6v30u6|h88z8y4x16B4p2A6c3zx12z6u42|gh3gh3gh3gh3gh3gh3gh3gh3gh3gh3gh3gh3gh3gh3gh3gh3gh3gh3gh3gh3gh3gh3z8y4x15B5p2A6cA2zx18u42|h88y12x15B5p2A6cA2x15u46|i4g2i8g2i8g2i8g2i8g2i8g2i8g2i8g2i8g2i2y12x15B5p2A10x14u46|D4i2D8i2D8i2D8i2D8i2D8i2D8i2D8i2D8i2D28B6p2A10D14u46|D4i2D8i2D8i2D8i2D8i2D8i2D8i2D8i2D8i2D28B6p2B11D13u46|E4i2D5E3i2D6E2i2D7Ei2ED3r4i2E2D6i2E3D5i2E4D4i2DE4D3i2D2E4D7E4D7E4B6p2A11E3D7E3u46|D4i2D8i2D8i2D8i2D8i2D8i2D8i2D8i2D8i2D27B7p2A12D12ku2ku2ku2ku2ku2ku2ku2ku2ku2ku2ku2ku2ku2ku2ku2k|D4i2D8i2D8i2D8i2D5r3i2rD7i2D8i2D8i2D8i2D27B7p2A12D58|D2E2i2D7Ei2ED7i2E2D6i2E3D5i2E4D4i2DE4D3i2D2E4D2i2D3E4Di2D4E4D7E4D7EB7p2A13E3D7E4D7E4D7E4D7E4D7E3|FD3i2D4FD2Fi2D7Fi2D7Fi2FD5r2i2r2D6i2FD2FD4i2D3FD4i2D3FD2FDi2D6FD9FD2FD6B8p2A13D3FD9FD2FD9FD9FD2FD9FD7|D4i2D8i2D8i2D8i2D8i2D8i2D8i2D8i2D8i2D26B8p2D70|D4i2E2D6i2E3D5i2E4D4i2DE4r3i2D2E4D2i2D3E4Di2D4E4i2D5E3i2D6E4D7E4D5B8p2D3E4D7E4D7E4D7E4D7E4D7E4D7E|D4i2D8i2D8i2D8i2D8i2D8i2D8i2D8i2D8i2D25B9p2D70|D4i2D8i2D8i2D8i2D6r2i2rD7i2D8i2D8i2D8i2D18h7B9h18D54|DGD4GE2FDGD4GE2FEGD4GDEFEGFD3GD2E2GFD3GD3EGFEDFGD4GE3FGD4GE3FGDFD2GDE3GDFD5E4FD2FD2l7B9l18E4D2FD2FDE4D4FD2E4D3FD2FE4D5FDE4D4FD|D43r5D56l34D54|D106l30D56|ED7E4D7E4D7E4D7r4D7E4D7E4D7E4D7E4D7E4D6l30D4E4D7E4D7E4D7E4D7E4D4|D109g24D59|D2FD2FD9FD9FD2FD9FD3r4D2FD2FD9FD9FD2FD9FD9FD2FD9FDg24D7FD2FD9FD9FD2FD9FD9FD2FD2|E3D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D2|D43r4D63F24D58|D192|DE4D7E4D7E4D7E4D4r3E4D7E4D7E4D7E4D7E4D7E4D4F24DE4D7E4D7E4D7E4D7E4D7E4|DFD9FD9FD2FD9FD9FD2FD9FD9FD2FD9FD9FD2FD9FD9FD2FD9FD9FD2FD9FD9FD2FD9FD9FD2FD6|D43r3D38s3tD22F24D58|D3E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4s3tD3E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E2|D44r3D37s3tD20F24D60|D84t4D104|D5E2FED7EFE2FD6E3FD7E2FEr2D5E4FD6E3FD2FD4E4DFD5E4FD2FD3E4D2FD4E4DFD2FD2E4D3FD3E4D2FD2FDE4D4FD2E4D3FD2FE4D5FDE4D4FD2FE3D6F|D192|D43r2D95s3tD48|D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7Es3tD6E4D7E4D7E4D7E4D5|D44r2D94s3tD48|D3FD9FD2FD9FD9FD2FD9FD9FD2FD9FD9FD2FD9FD9FD2FD9FD9FD2FD8t4D7FD2FD9FD9FD2FD9FD4|E2D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D3|D192|D70s3tD118|E4D7E4D7E4D7E4D7E4D7E4D7E4s3tD3E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D|D9FD2FD9FD9FD2FD9FD9FD2FD9FDs3tD4FD2FD9FD9FD2FD9FD9FD2FD9FD9FD2FD9FD9FD2FD9FD8|D70t4D118|D2E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E4D7E3|D192|D192|D4EFE2FD6E3FD7E2FEDFD5E4FD6E3FD2FD4E4DFD5E4FD2FD3E4D2FD4E4DFD2FD2E4D3FD3E4D2FD2FDE4D4FD2E4D3FD2FE4D5FDE4D4FD2FE3D6FE4D5FDE|D192|D192'.split('|'), out = [], re = /([a-zA-Z])(\d*)/g;
+  rows.forEach(function (r, y) { var x = 0, m; re.lastIndex = 0; while ((m = re.exec(r))) { var n = +(m[2] || 1), c = m[1].charCodeAt(0); c = c >= 97 ? c - 97 : c - 39; out.push('<rect x="' + x + '" y="' + y + '" width="' + n + '" height="1" fill="#' + pal[c] + '"/>'); x += n; } });
+  document.getElementById('art').innerHTML = out.join('');
+})();
+// Live harbor log. Counts only. The engine link is added once it is ready; until then the page says so.
+(function () {
+  var PULSE = ''; // set when the engine's public counts are ready
+  var $ = function (id) { return document.getElementById(id); };
+  if (!PULSE) { $('st').textContent = 'Opening soon'; return; }
+  fetch(PULSE, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (p) {
+    $('lamp').className = 'lamp on'; $('st').textContent = p.watching ? 'On watch' : 'Resting';
+    $('book').textContent = p.offerOpen ? 'Open' : 'Paused';
+    $('trips').textContent = String(p.roundTrips ?? '·');
+    $('pool').textContent = p.poolCalm ? 'Calm' : 'Rough water';
+    $('lognote').textContent = 'Live from the engine. Counts only: no balances, no accounts and no rules are ever shown.';
+  }).catch(function () { $('st').textContent = 'Lamp flickering'; });
+})();
+</script>
+</body>
+</html>
