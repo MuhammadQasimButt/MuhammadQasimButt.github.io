@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Pixel Port · A harbor for the pixel world's token</title>
-<meta name="description" content="Pixel Port keeps the market for the Pixagram world's token open around the clock: an offer always on the book, a deeper pool, and growth shared with everyone who docks.">
+<meta name="description" content="Pixel Port is a community WPIXA pool on Hive-Engine, open to everyone. It works every WPIXA pool and the order book, and every gain raises what each unit is worth.">
 <meta property="og:title" content="Pixel Port · A harbor for the pixel world's token">
-<meta property="og:description" content="An always-open market for PIXA holders: fair offers on the book, a deeper pool, growth shared with everyone who docks.">
+<meta property="og:description" content="A community WPIXA pool, open to everyone. Send WPIXA, get units, and every gain raises what each unit is worth.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Pixel Port">
 <meta property="og:url" content="https://muhammadqasimbutt.github.io/pixelport/">
@@ -16,7 +16,7 @@
 <meta property="og:image:alt" content="Pixel Port: a pixel-art harbor at night. A harbor for the pixel world's token.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Pixel Port · A harbor for the pixel world's token">
-<meta name="twitter:description" content="An always-open market for PIXA holders: fair offers on the book, a deeper pool, growth shared with everyone who docks.">
+<meta name="twitter:description" content="A community WPIXA pool, open to everyone. Send WPIXA, get units, and every gain raises what each unit is worth.">
 <meta name="twitter:image" content="https://muhammadqasimbutt.github.io/pixelport/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect x='6' y='1' width='4' height='2' fill='%23e0504a'/%3E%3Crect x='5' y='3' width='6' height='3' fill='%23ffd25e'/%3E%3Crect x='6' y='6' width='4' height='2' fill='%23f4f1e8'/%3E%3Crect x='6' y='8' width='4' height='2' fill='%23e0504a'/%3E%3Crect x='5' y='10' width='6' height='2' fill='%23f4f1e8'/%3E%3Crect x='5' y='12' width='6' height='1' fill='%23e0504a'/%3E%3Crect x='2' y='13' width='12' height='2' fill='%235fd3c4'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0b1026">
@@ -42,6 +42,7 @@ a:hover{color:var(--gold)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 @media (max-width:600px){.wrap{padding:0 16px}}
 .nw{white-space:nowrap}
+@media (max-width:560px){.hide-s{display:none}}
 section,.log{scroll-margin-top:84px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
@@ -192,11 +193,11 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
     <ul>
       <li><a href="#why">Why</a></li>
       <li><a href="#what">What it does</a></li>
-      <li><a href="#how">Docking</a></li>
+      <li><a href="#how">How it works</a></li>
       <li><a href="#safe">Safeguards</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
-    <a class="btn" href="https://peakd.com/@dlmmqb" rel="noopener">Dock with us</a>
+    <a class="btn" href="https://peakd.com/@dlmmqb" rel="noopener">Follow<span class="hide-s"> on Hive</span></a>
   </div>
 </header>
 
@@ -205,17 +206,17 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <span class="chip">An independent harbor · <span class="nw">Hive-Engine</span></span>
+        <span class="chip">A community WPIXA pool · <span class="nw">Hive-Engine</span></span>
         <h1 style="margin-top:18px">A harbor for the <span class="hl">pixel world's</span> token.</h1>
-        <p class="lead">Pixel Port keeps the market for the Pixagram world's token open around the clock. There is always a fair offer on the book, the pool keeps getting deeper, and the growth is shared with everyone who docks.</p>
+        <p class="lead">Pixel Port pools WPIXA together and puts it to work on every WPIXA pool and on the order book. Each gain raises what every unit is worth, for everyone in the port.</p>
         <div class="cta">
-          <a class="btn" href="#how">See how docking works</a>
+          <a class="btn" href="#how">See how it works</a>
           <a class="btn ghost" href="#safe">The safeguards</a>
         </div>
         <ul class="facts">
-          <li>Awake every minute</li>
+          <li>Open to everyone</li>
+          <li>Unit worth grows with every gain</li>
           <li>Never buys back at a loss</li>
-          <li>Part of every win deepens the pool</li>
           <li>Every move on-chain</li>
         </ul>
       </div>
@@ -230,11 +231,11 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
     <div class="log" aria-live="polite">
       <div class="pxbox">
         <div class="cell"><span class="lamp wait" id="lamp"></span><div><div class="k">Harbor log</div><div class="v" id="st">Lamp being lit</div></div></div>
-        <div class="cell"><div class="k">Offer on the book</div><div class="v" id="book">·</div></div>
-        <div class="cell"><div class="k">Round trips closed</div><div class="v" id="trips">·</div></div>
-        <div class="cell"><div class="k">Pool health</div><div class="v" id="pool">·</div></div>
+        <div class="cell"><div class="k">Pool value in WPIXA</div><div class="v" id="book">·</div></div>
+        <div class="cell"><div class="k">WPIXA per unit</div><div class="v" id="trips">·</div></div>
+        <div class="cell"><div class="k">Holders</div><div class="v" id="pool">·</div></div>
       </div>
-      <p class="note" id="lognote">Live numbers from the engine arrive here soon. Counts only: no balances, no accounts and no rules are ever shown.</p>
+      <p class="note" id="lognote">Live numbers from the port arrive here when deposits open.</p>
     </div>
   </div>
 </section>
@@ -244,25 +245,25 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
     <div class="head">
       <span class="chip">The problem</span>
       <h2>Quiet markets make every pixel harder to trade.</h2>
-      <p class="lead">When the book is empty and the pool is thin, a holder who wants to sell finds nobody, and a buyer pays a jump in price for a small order. A world full of creators deserves a market that is awake.</p>
+      <p class="lead">When the book is empty and the pools are thin, a holder who wants to sell finds nobody, and a buyer pays a jump in price for a small order. Left in a wallet, WPIXA just watches it happen.</p>
     </div>
     <div class="two">
       <div class="pxbox side">
-        <h3>A quiet harbor <span class="tag">Today</span></h3>
+        <h3>In your wallet <span class="tag">Idle</span></h3>
         <ul>
-          <li>No offers waiting on the order book</li>
-          <li>A small pool, so prices jump on small trades</li>
-          <li>Liquidity can leave overnight</li>
-          <li>Rewards sit still instead of finding a fair price</li>
+          <li>Price swings pass you by</li>
+          <li>Your WPIXA amount never grows on its own</li>
+          <li>Catching dips means watching the market yourself</li>
+          <li>Thin pools make every trade cost more</li>
         </ul>
       </div>
       <div class="pxbox side good">
-        <h3>With Pixel Port <span class="tag">Docked</span></h3>
+        <h3>In Pixel Port <span class="tag">Working</span></h3>
         <ul>
-          <li>An offer near the pool price, around the clock</li>
-          <li>The pool grows a little with every win</li>
-          <li>Patient buy-backs that steady the price</li>
-          <li>Holders always have somewhere to trade</li>
+          <li>Buyers who pay up are sold to, and the WPIXA is bought back cheaper</li>
+          <li>Every gain raises what each unit is worth</li>
+          <li>An offer waits on the book, so the market stays awake</li>
+          <li>Hands-free: nothing to watch, nothing to click</li>
         </ul>
       </div>
     </div>
@@ -273,24 +274,29 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
   <div class="wrap">
     <div class="head">
       <span class="chip">What it does</span>
-      <h2>One engine, two docks: the pool and the book.</h2>
-      <p class="lead">Pixel Port works the liquidity pool and the order book together, the way a harbor master works both the pier and the market square. The exact rules stay ours; here's what they add up to.</p>
+      <h2>One engine, two docks: the pools and the book.</h2>
+      <p class="lead">Pixel Port works every WPIXA pool and the order book together, the way a harbor master works both the pier and the market square. The exact rules stay ours; here's what they add up to.</p>
     </div>
     <div class="cards">
       <div class="pxbox card">
-        <svg class="icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="2" width="10" height="8" fill="#ffd25e"/><rect x="1" y="9" width="10" height="1" fill="#c99a1e"/><rect x="3" y="4" width="6" height="1" fill="#0b1026"/><rect x="3" y="6" width="4" height="1" fill="#0b1026"/></svg>
-        <h3>Keeps the book open</h3>
-        <p>An offer always waits near the pool price, so someone who wants the token never meets an empty shelf.</p>
+        <svg class="icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="7" width="12" height="5" fill="#17506f"/><rect x="1" y="8" width="3" height="1" fill="#5fd3c4"/><rect x="6" y="10" width="4" height="1" fill="#5fd3c4"/><rect x="2" y="2" width="3" height="3" fill="#ffd25e"/><rect x="7" y="1" width="3" height="3" fill="#ff7ab0"/><rect x="5" y="3" width="2" height="1" fill="#f4f1e8"/></svg>
+        <h3>Every WPIXA pool, one by one</h3>
+        <p>Each pool linked with WPIXA is checked on its own: how deep it is, how it moved, and whether liquidity is arriving or leaving.</p>
       </div>
       <div class="pxbox card">
-        <svg class="icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="0" y="7" width="12" height="5" fill="#17506f"/><rect x="1" y="8" width="3" height="1" fill="#5fd3c4"/><rect x="6" y="10" width="4" height="1" fill="#5fd3c4"/><rect x="5" y="1" width="2" height="5" fill="#5fd3c4"/><rect x="3" y="3" width="6" height="1" fill="#5fd3c4"/></svg>
-        <h3>Deepens the pool</h3>
-        <p>A share of every win goes back into the pool as liquidity that stays. A deeper pool means steadier prices for everyone.</p>
+        <svg class="icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="2" width="10" height="8" fill="#ffd25e"/><rect x="1" y="9" width="10" height="1" fill="#c99a1e"/><rect x="3" y="4" width="6" height="1" fill="#0b1026"/><rect x="3" y="6" width="4" height="1" fill="#0b1026"/></svg>
+        <h3>Keeps the book open</h3>
+        <p>An offer waits on the order book near the pool price, so someone who wants WPIXA never meets an empty shelf.</p>
       </div>
       <div class="pxbox card">
         <svg class="icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="1" width="1" height="5" fill="#ff7ab0"/><rect x="2" y="2" width="1" height="3" fill="#ff7ab0"/><rect x="1" y="3" width="1" height="1" fill="#ff7ab0"/><rect x="4" y="3" width="6" height="1" fill="#ff7ab0"/><rect x="9" y="3" width="2" height="6" fill="#ff7ab0"/><rect x="2" y="8" width="9" height="2" fill="#ff7ab0"/></svg>
         <h3>Buys back patiently</h3>
-        <p>When the price swings down, it buys back what it sold, and only for less than it sold for. Swings turn into growth, never into losses.</p>
+        <p>When buyers pay up, the port sells a little. When the price settles, it buys back for less, never at a loss. Each round trip ends with more WPIXA.</p>
+      </div>
+      <div class="pxbox card">
+        <svg class="icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="8" width="2" height="3" fill="#5fd3c4"/><rect x="4" y="6" width="2" height="5" fill="#5fd3c4"/><rect x="7" y="4" width="2" height="7" fill="#5fd3c4"/><rect x="10" y="1" width="1" height="10" fill="#ffd25e"/><rect x="9" y="2" width="3" height="1" fill="#ffd25e"/></svg>
+        <h3>Gains go to every unit</h3>
+        <p>The extra WPIXA belongs to everyone in the port, in proportion to their units. Nobody gets lucky with timing at someone else's cost.</p>
       </div>
       <div class="pxbox card">
         <svg class="icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="3" y="1" width="6" height="1" fill="#5fd3c4"/><rect x="2" y="2" width="8" height="8" fill="#5fd3c4"/><rect x="1" y="3" width="10" height="6" fill="#5fd3c4"/><rect x="3" y="10" width="6" height="1" fill="#5fd3c4"/><rect x="3" y="3" width="6" height="6" fill="#0b1026"/><rect x="2" y="4" width="8" height="4" fill="#0b1026"/><rect x="5" y="3" width="2" height="3" fill="#ffd25e"/><rect x="6" y="5" width="2" height="1" fill="#ffd25e"/><rect x="5" y="5" width="1" height="1" fill="#ffd25e"/></svg>
@@ -298,14 +304,9 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
         <p>It looks at the market every minute, day and night, and makes at most one careful move at a time.</p>
       </div>
       <div class="pxbox card">
-        <svg class="icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="2" y="5" width="8" height="6" fill="#c98b3c"/><rect x="2" y="5" width="8" height="1" fill="#a96f2a"/><rect x="3" y="7" width="6" height="1" fill="#a96f2a"/><rect x="4" y="1" width="4" height="4" fill="#f4f1e8"/><rect x="5" y="2" width="2" height="2" fill="#141d40"/></svg>
-        <h3>Shares the growth</h3>
-        <p>What the port earns is shared by rule: part to the people docked with it, part kept working, part into the pool.</p>
-      </div>
-      <div class="pxbox card">
         <svg class="icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="3" width="4" height="4" fill="#5fd3c4"/><rect x="7" y="3" width="4" height="4" fill="#5fd3c4"/><rect x="5" y="4" width="2" height="2" fill="#f4f1e8"/><rect x="2" y="8" width="8" height="1" fill="#8790b5"/><rect x="3" y="10" width="6" height="1" fill="#8790b5"/></svg>
         <h3>Open books</h3>
-        <p>Every order, swap and payout is a public transaction on Hive-Engine. Anyone can check what the port did.</p>
+        <p>Every deposit, order, swap and payout is a public transaction on Hive-Engine. Anyone can check what the port did.</p>
       </div>
     </div>
   </div>
@@ -314,20 +315,37 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 <section id="how" class="world">
   <div class="wrap">
     <div class="head">
-      <span class="chip">Docking</span>
-      <h2>Bring your tokens in four steps.</h2>
-      <p class="lead">Berths open a few at a time, so every holder gets looked after properly. Rules for each berth are agreed before you dock.</p>
+      <span class="chip">How it works</span>
+      <h2>Four calm steps.</h2>
+      <p class="lead">Open to everyone. No apps, no sign-ups: just Hive-Engine transfers. Deposits open soon; the port's account is announced on Hive by @dlmmqb.</p>
     </div>
     <div class="steps">
-      <div class="pxbox step"><span class="n">1</span><h3>Say hello</h3><p>Message @dlmmqb on Hive. Tell him a little about you and how many tokens you'd like to put to work.</p></div>
-      <div class="pxbox step"><span class="n">2</span><h3>Agree your berth</h3><p>You'll get the rules for your berth in writing: how your share of the growth works and how you leave.</p></div>
-      <div class="pxbox step"><span class="n">3</span><h3>Dock your tokens</h3><p>Once your berth is ready, send your tokens to the port. From then on they work the market, on the book and in the pool.</p></div>
-      <div class="pxbox step"><span class="n">4</span><h3>Watch it grow</h3><p>Your share of each win is counted, and your berth's rules decide how it's paid. Every move can be checked on-chain.</p></div>
+      <div class="pxbox step"><span class="n">1</span><h3>Send WPIXA</h3><p>Send WPIXA to the port's account on Hive-Engine. It's credited to you.</p></div>
+      <div class="pxbox step"><span class="n">2</span><h3>Get units</h3><p>Your WPIXA becomes units at what a unit is worth at that moment.</p></div>
+      <div class="pxbox step"><span class="n">3</span><h3>Watch them grow</h3><p>Every gain raises what each unit is worth. Your units stay the same; their value climbs.</p></div>
+      <div class="pxbox step"><span class="n">4</span><h3>Leave any time</h3><p>Check your units or withdraw whenever you like. Withdrawals are paid in WPIXA.</p></div>
     </div>
   </div>
 </section>
 
-<section id="safe">
+<section id="units">
+  <div class="wrap two">
+    <div class="head" style="margin:0">
+      <span class="chip">Units, simply</span>
+      <h2>Your units stay put. Their value climbs.</h2>
+    </div>
+    <div class="pxbox side good">
+      <ul>
+        <li>Everything is counted in WPIXA, so a unit's worth only rises when the port books a gain.</li>
+        <li>Your share of the port changes only when people join or leave.</li>
+        <li>When you leave, your units turn back into WPIXA at what they're worth at that moment.</li>
+        <li>The same rules for everyone, including the operator's own WPIXA.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="safe" style="padding-top:0">
   <div class="wrap">
     <div class="head">
       <span class="chip">Safeguards</span>
@@ -335,11 +353,11 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
       <p class="lead">Small pools can empty in a single transaction. Pixel Port was built expecting that, and it has already sat one out calmly.</p>
     </div>
     <div class="cards">
-      <div class="pxbox card"><h3>Stays out of shallow water</h3><p>When the pool is too thin to trade safely, the port stops selling and only waits for buy-backs.</p></div>
+      <div class="pxbox card"><h3>Each pool judged on its own</h3><p>A pool that's too thin to trade safely is left alone, while the others keep working.</p></div>
       <div class="pxbox card"><h3>Notices when liquidity leaves</h3><p>If a big liquidity provider pulls out, the port pulls its offers and pauses until the water settles.</p></div>
-      <div class="pxbox card"><h3>Only a small part at sea</h3><p>Only a small part of the port's tokens can ever be out on the market at once. The rest stays in harbor.</p></div>
-      <div class="pxbox card"><h3>Never sells back at a loss</h3><p>A buy-back happens only when it brings home more tokens than went out, after every fee.</p></div>
-      <div class="pxbox card"><h3>Gentle on the pool</h3><p>Every pool trade is cut small, so the port never shoves the price around or pays for its own splash.</p></div>
+      <div class="pxbox card"><h3>Only a small part at sea</h3><p>Only a small part of the port's WPIXA can ever be out on the market at once. The rest stays in harbor.</p></div>
+      <div class="pxbox card"><h3>Never sells back at a loss</h3><p>A buy-back happens only when it brings home more WPIXA than went out, after every fee.</p></div>
+      <div class="pxbox card"><h3>Gentle on the pools</h3><p>Every pool trade is cut small, so the port never shoves the price around or pays for its own splash.</p></div>
       <div class="pxbox card"><h3>Tested before every change</h3><p>Every update has to pass a full set of automatic checks before it can go live. One failure, and nothing ships.</p></div>
     </div>
   </div>
@@ -352,12 +370,12 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
       <h2>Asked at the pier.</h2>
     </div>
     <div class="faq">
-      <details><summary>Is Pixel Port part of Pixagram?</summary><p>No. Pixel Port is an independent project run by @dlmmqb, a Pixagram user who wants the world's market to be busy. It isn't run, endorsed or backed by the Pixagram team.</p></details>
-      <details><summary>How does it make money?</summary><p>Prices in a pool swing up and down. The port sells a little when buyers push the price up and buys back when it comes down, so more tokens come home than went out. Those extra tokens are the growth it shares.</p></details>
-      <details><summary>Can I lose tokens?</summary><p>Every market carries risk. The port never closes a trade at a loss, but tokens it has sold can stay out at sea for a long time if the price keeps rising, and the token's own value can fall. Only dock what you're happy to leave working.</p></details>
-      <details><summary>How is the growth shared?</summary><p>Each berth has its own written rules, agreed before you dock. In every case part of the growth goes back into the pool, because a deeper pool helps the whole world.</p></details>
-      <details><summary>Why don't you publish the exact rules?</summary><p>The broad rules are on this page, and every move is public on-chain. The exact numbers stay private so nobody can trade against the port.</p></details>
-      <details><summary>Who can dock right now?</summary><p>Berths open a few at a time. Message @dlmmqb on Hive and you'll be told when one is free.</p></details>
+      <details><summary>Is Pixel Port part of Pixagram?</summary><p>No. Pixel Port is an independent community pool run by @dlmmqb, a Pixagram user who wants the world's market to be busy. It isn't run, endorsed or backed by the Pixagram team.</p></details>
+      <details><summary>Who can join?</summary><p>Anyone with WPIXA on Hive-Engine. Deposits open soon; the port's account and its few house rules are announced on Hive by @dlmmqb first.</p></details>
+      <details><summary>How does it make money?</summary><p>Prices in the pools swing up and down. The port sells a little when buyers push the price up and buys back when it comes down, so more WPIXA comes home than went out. That extra raises what every unit is worth.</p></details>
+      <details><summary>How do I leave?</summary><p>Whenever you like. Your units turn back into WPIXA at what they're worth at that moment. If part of the port is in HIVE right after a rise, you get what's on hand at once and the rest follows as WPIXA is bought back.</p></details>
+      <details><summary>Can I lose WPIXA?</summary><p>Every market carries risk. The port never closes a trade at a loss, but WPIXA it has sold can stay out for a while if the price keeps rising, and WPIXA's own price can fall. Only put in what you're happy to leave working.</p></details>
+      <details><summary>Why don't you publish the exact rules?</summary><p>The broad rules are on this page, and every move is public on-chain. The exact trading numbers stay private so nobody can trade against the port.</p></details>
     </div>
   </div>
 </section>
@@ -367,8 +385,8 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
     <div class="pxbox">
       <span class="chip">Lamp's lit</span>
       <h2>Bring your pixels into port.</h2>
-      <p class="lead">One message on Hive is enough to start. Say hello, and we'll find you a berth.</p>
-      <a class="btn" href="https://peakd.com/@dlmmqb" rel="noopener">Message @dlmmqb</a>
+      <p class="lead">Deposits open soon. Follow @dlmmqb on Hive to hear the moment they do.</p>
+      <a class="btn" href="https://peakd.com/@dlmmqb" rel="noopener">Follow @dlmmqb</a>
     </div>
   </div>
 </section>
@@ -407,7 +425,7 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 (function () {
   var PULSE = ''; // set when the engine's public counts are ready
   var $ = function (id) { return document.getElementById(id); };
-  if (!PULSE) { $('st').textContent = 'Opening soon'; return; }
+  if (!PULSE) { $('st').textContent = 'Deposits open soon'; return; }
   fetch(PULSE, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (p) {
     $('lamp').className = 'lamp on'; $('st').textContent = p.watching ? 'On watch' : 'Resting';
     $('book').textContent = p.offerOpen ? 'Open' : 'Paused';
