@@ -267,8 +267,8 @@ h1,h2,h3,.brand,.nav ul a,summary,.log .v{font-variant-ligatures:none;font-featu
 
     <div class="log" aria-live="polite">
       <div class="pxbox">
-        <div class="cell"><span class="lamp wait" id="lamp"></span><div><div class="k">Harbor log</div><div class="v" id="st">Lamp being lit</div></div></div>
-        <div class="cell"><div class="k">WPIXA in the harbor</div><div class="v" id="book">·</div></div>
+        <div class="cell"><span class="lamp wait" id="lamp"></span><div><div class="k">Port log</div><div class="v" id="st">Lamp being lit</div></div></div>
+        <div class="cell"><div class="k">WPIXA in the port</div><div class="v" id="book">·</div></div>
         <div class="cell"><div class="k">Round trips</div><div class="v" id="trips">·</div></div>
         <div class="cell"><div class="k">Liquidity added</div><div class="v" id="pool">·</div></div>
       </div>
@@ -311,11 +311,11 @@ h1,h2,h3,.brand,.nav ul a,summary,.log .v{font-variant-ligatures:none;font-featu
   <div class="wrap">
     <div class="head">
       <span class="chip">Under the hood</span>
-      <h2>One harbor of WPIXA, three ways to work.</h2>
+      <h2>One port of WPIXA, three ways to work.</h2>
       <p class="lead">Qasim's WPIXA works three ways at once: it trades through the pool and on the order book, and part of every gain goes into the pool as liquidity. The exact rules stay private; here's what they add up to.</p>
     </div>
     <div class="flow">
-      <div class="pxbox node"><span class="chip">The harbor</span><h3>Qasim's own WPIXA</h3><p>No one else's tokens: a personal hobby, run in the open.</p></div>
+      <div class="pxbox node"><span class="chip">The port</span><h3>Qasim's own WPIXA</h3><p>No one else's tokens: a personal hobby, run in the open.</p></div>
       <div class="arrow" aria-hidden="true"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="0" y="3" width="6" height="2" fill="#ffd25e"/><rect x="4" y="1" width="2" height="6" fill="#ffd25e"/><rect x="6" y="2" width="1" height="4" fill="#ffd25e"/><rect x="7" y="3" width="1" height="2" fill="#ffd25e"/></svg></div>
       <div class="engines">
         <div class="pxbox eng"><svg class="sp" data-sp="swap" role="img" aria-label="A WPIXA coin and a HIVE coin swapping over pool water"></svg><h3>Pool trading</h3><p>Every pool linked with WPIXA, checked one by one. When buyers push a pool's price up, the port sells a small slice into it, and buys back once it settles.</p></div>
@@ -331,7 +331,7 @@ h1,h2,h3,.brand,.nav ul a,summary,.log .v{font-variant-ligatures:none;font-featu
       <li class="pxbox"><svg class="sp" data-sp="rt1" role="img" aria-label="Price line climbing"></svg><b>1. Buyers push the price up</b><span>Someone buys and the price climbs above its usual level.</span></li>
       <li class="pxbox"><svg class="sp" data-sp="rt2" role="img" aria-label="Pink sell marker at the top"></svg><b>2. The port sells a slice</b><span>Example: 10 WPIXA sold for 8.8 HIVE near the top.</span></li>
       <li class="pxbox"><svg class="sp" data-sp="rt3" role="img" aria-label="Price line falling back"></svg><b>3. The price settles back</b><span>The port waits. It never chases the price.</span></li>
-      <li class="pxbox"><svg class="sp" data-sp="rt4" role="img" aria-label="Teal buy marker at the bottom"></svg><b>4. It buys back cheaper</b><span>The same 8.8 HIVE brings home 10.3 WPIXA: +0.3 WPIXA for the harbor.</span></li>
+      <li class="pxbox"><svg class="sp" data-sp="rt4" role="img" aria-label="Teal buy marker at the bottom"></svg><b>4. It buys back cheaper</b><span>The same 8.8 HIVE brings home 10.3 WPIXA: +0.3 WPIXA for the port.</span></li>
     </ol>
     <p class="note2">Example numbers, not a forecast. On quiet days nothing happens; gains only come when someone actually moves the price.</p>
 
@@ -349,7 +349,7 @@ h1,h2,h3,.brand,.nav ul a,summary,.log .v{font-variant-ligatures:none;font-featu
       <div class="pxbox card">
         <svg class="icon" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><rect x="1" y="3" width="4" height="4" fill="#5fd3c4"/><rect x="7" y="3" width="4" height="4" fill="#5fd3c4"/><rect x="5" y="4" width="2" height="2" fill="#f4f1e8"/><rect x="2" y="8" width="8" height="1" fill="#8790b5"/><rect x="3" y="10" width="6" height="1" fill="#8790b5"/></svg>
         <h3>Open books</h3>
-        <p>Every order, swap and liquidity add is a public transaction on Hive-Engine. Anyone can check what the harbor did.</p>
+        <p>Every order, swap and liquidity add is a public transaction on Hive-Engine. Anyone can check what the port did.</p>
       </div>
     </div>
   </div>
@@ -364,7 +364,7 @@ h1,h2,h3,.brand,.nav ul a,summary,.log .v{font-variant-ligatures:none;font-featu
       </div>
       <div class="pxbox side good">
         <ul>
-          <li>Everything is counted in WPIXA: the harbor only grows when a round trip closes with more WPIXA than went out.</li>
+          <li>Everything is counted in WPIXA: the port only grows when a round trip closes with more WPIXA than went out.</li>
           <li>It never buys back at a loss, so the steps only go up.</li>
           <li>Part of each gain goes into the pool as liquidity and stays there.</li>
           <li>Quiet days are flat: gains only come when someone actually moves the price.</li>
@@ -372,9 +372,9 @@ h1,h2,h3,.brand,.nav ul a,summary,.log .v{font-variant-ligatures:none;font-featu
       </div>
     </div>
     <div class="pxbox chart">
-      <span class="chip">WPIXA in the harbor</span>
+      <span class="chip">WPIXA in the port</span>
       <svg class="sp wide" data-sp="units" role="img" aria-label="A gold line stepping up after each gain, next to a flat dotted line"></svg>
-      <div class="legend"><span><i style="background:var(--gold)"></i>The harbor, a step up after each round trip</span><span><i style="background:var(--ink3)"></i>The same WPIXA left in a wallet</span></div>
+      <div class="legend"><span><i style="background:var(--gold)"></i>The port, a step up after each round trip</span><span><i style="background:var(--ink3)"></i>The same WPIXA left in a wallet</span></div>
       <p class="note2">Illustration, not real data.</p>
     </div>
   </div>
@@ -390,7 +390,7 @@ h1,h2,h3,.brand,.nav ul a,summary,.log .v{font-variant-ligatures:none;font-featu
     <div class="cards">
       <div class="pxbox card"><h3>Each pool judged on its own</h3><p>A pool that's too thin to trade safely is left alone, while the others keep working.</p></div>
       <div class="pxbox card"><h3>Notices when liquidity leaves</h3><p>If a big liquidity provider pulls out, the port pulls its offers and pauses until the water settles.</p></div>
-      <div class="pxbox card"><h3>Never all at sea</h3><p>At most half of the harbor's WPIXA can be out on the market at once. The rest always stays in harbor.</p></div>
+      <div class="pxbox card"><h3>Never all at sea</h3><p>At most half of the port's WPIXA can be out on the market at once. The rest always stays in port.</p></div>
       <div class="pxbox card"><h3>Never sells back at a loss</h3><p>A buy-back happens only when it brings home more WPIXA than went out, after every fee.</p></div>
       <div class="pxbox card"><h3>Gentle on the pools</h3><p>Every pool trade is cut small, so the port never shoves the price around or pays for its own splash.</p></div>
       <div class="pxbox card"><h3>Tested before every change</h3><p>Every update has to pass a full set of automatic checks before it can go live. One failure, and nothing ships.</p></div>
@@ -407,9 +407,9 @@ h1,h2,h3,.brand,.nav ul a,summary,.log .v{font-variant-ligatures:none;font-featu
     <div class="faq">
       <details><summary>Is Pixel Port part of Pixtopia?</summary><p>No. Pixel Port is a hobby project by Qasim (@dlmmqb), a Pixtopia player who likes a busy market. It isn't run, endorsed or backed by the Pixtopia team.</p></details>
       <details><summary>Can I put my WPIXA in?</summary><p>No. Pixel Port only uses Qasim's own WPIXA. It's a personal project, so it takes no deposits and makes no promises to anyone.</p></details>
-      <details><summary>How does it make money?</summary><p>WPIXA prices swing up and down, in the pool and on the order book. The harbor sells a little when buyers push the price up and buys back when it comes down, so more WPIXA comes home than went out. Its liquidity in the pool also earns a share of every swap's fee.</p></details>
+      <details><summary>How does it make money?</summary><p>WPIXA prices swing up and down, in the pool and on the order book. The port sells a little when buyers push the price up and buys back when it comes down, so more WPIXA comes home than went out. Its liquidity in the pool also earns a share of every swap's fee.</p></details>
       <details><summary>Where do the numbers come from?</summary><p>Straight from the engine, refreshed every minute: totals only, from what it has actually done on Hive-Engine.</p></details>
-      <details><summary>Why don't you publish the exact rules?</summary><p>The broad rules are on this page, and every move is public on-chain. The exact trading numbers stay private so nobody can trade against the harbor.</p></details>
+      <details><summary>Why don't you publish the exact rules?</summary><p>The broad rules are on this page, and every move is public on-chain. The exact trading numbers stay private so nobody can trade against the port.</p></details>
     </div>
   </div>
 </section>
@@ -419,7 +419,7 @@ h1,h2,h3,.brand,.nav ul a,summary,.log .v{font-variant-ligatures:none;font-featu
     <div class="pxbox">
       <span class="chip">Lamp's lit</span>
       <h2>Come and play in Pixtopia.</h2>
-      <p class="lead">Pixel Port is one player's harbor. If you'd like to join the pixel world too, here's Qasim's invite link.</p>
+      <p class="lead">Pixel Port is one player's port. If you'd like to join the pixel world too, here's Qasim's invite link.</p>
       <div class="cta" style="justify-content:center">
         <a class="btn" href="https://pixtopia.net/join/dlmmqb" rel="noopener">Join Pixtopia</a>
         <a class="btn ghost" href="https://pixtopia.net/u/dlmmqb" rel="noopener">Follow @dlmmqb</a>
@@ -468,7 +468,7 @@ h1,h2,h3,.brand,.nav ul a,summary,.log .v{font-variant-ligatures:none;font-featu
     s.innerHTML = out.join('');
   });
 })();
-// Live harbor log: totals only, read from the engine once a minute.
+// Live port log: totals only, read from the engine once a minute.
 (function () {
   var PULSE = 'https://hiveharbor.dlmmqb.workers.dev/pixelport';
   var $ = function (id) { return document.getElementById(id); };
