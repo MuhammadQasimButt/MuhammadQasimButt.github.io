@@ -73,7 +73,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 @media (max-width:860px){.navlinks a:not(.btn){display:none}}
 
 /* hero */
-.hero{padding-block:76px 100px;background:radial-gradient(900px 520px at 85% 0%,#3a2a63 0%,transparent 62%),radial-gradient(700px 400px at 0% 100%,rgba(232,67,79,.18) 0%,transparent 60%),var(--night);overflow:hidden}
+.hero{padding-block:56px 40px;background:radial-gradient(900px 520px at 85% 0%,#3a2a63 0%,transparent 62%),radial-gradient(700px 400px at 0% 100%,rgba(232,67,79,.18) 0%,transparent 60%),var(--night);overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:1.08fr 1fr;gap:44px;align-items:center}
 .hero h1 em{font-style:normal;color:var(--honey)}
 .badge{display:inline-flex;align-items:center;gap:8px;font:600 .74rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--honey);border:1px solid rgba(244,178,62,.45);padding:7px 12px;border-radius:999px;margin-bottom:22px}
@@ -199,16 +199,21 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 @media (max-width:860px){.creed{grid-template-columns:minmax(0,1fr)}}
 
 /* record */
-.record{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.board{padding-block:24px 40px;border-top:1px solid rgba(255,255,255,.07)}
+.record{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
+.watchrow{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px;font-size:.9rem;color:var(--on-night-2)}
+.watchrow b{color:var(--on-night)}
+.watchrow .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lagoon);margin-right:8px;vertical-align:middle;animation:ping 2s infinite}
 @media (max-width:1040px){.record{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.stat small{display:block;margin-top:10px;font:600 .8rem var(--mono);color:var(--honey);opacity:.85;min-height:1em}
-.livetag{display:inline-flex;align-items:center;gap:8px;font:600 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--on-night-2);margin-top:10px}
+.stat small{display:block;margin-top:8px;font:600 .78rem var(--mono);color:var(--honey);opacity:.85;min-height:1em}
+.livetag{display:inline-flex;align-items:center;gap:8px;font:600 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--on-night-2)}
 .livetag i{width:8px;height:8px;border-radius:50%;background:#5fd38b;box-shadow:0 0 0 4px rgba(95,211,139,.18)}
-.stat{background:var(--night-2);border:1px solid var(--night-3);border-radius:var(--radius);padding:26px;min-width:0}
-.stat b{display:block;font:800 clamp(2.4rem,5vw,3.4rem)/1 var(--display);color:var(--honey);font-variant-numeric:tabular-nums}
-.stat p{color:var(--on-night-2);margin:12px 0 0;font-size:.95rem}
-@media (max-width:560px){.record{grid-template-columns:minmax(0,1fr)}}
-.footnote{font-size:.85rem;color:var(--on-night-2);margin-top:20px}
+.stat{background:var(--night-2);border:1px solid var(--night-3);border-radius:var(--radius);padding:22px 22px 20px;min-width:0}
+.stat b{display:block;font:800 clamp(1.7rem,2.75vw,2.6rem)/1 var(--display);white-space:nowrap;color:var(--honey);font-variant-numeric:tabular-nums}
+.stat p{color:var(--on-night-2);margin:10px 0 0;font-size:.92rem}
+@media (max-width:560px){.stat b{font-size:clamp(1.2rem,5.6vw,1.7rem)}.board .stat{padding:18px 16px}.board .stat p{font-size:.85rem}}
+@media (max-width:360px){.record{grid-template-columns:minmax(0,1fr)}}
+.footnote{font-size:.8rem;color:var(--on-night-2);margin-top:12px;opacity:.8}
 
 /* faq */
 .faq{margin-top:36px;display:grid;gap:12px}
@@ -351,15 +356,19 @@ footer .wrap{padding-block:26px 34px;display:flex;justify-content:space-between;
   </div>
 </header>
 
-<div class="live on-night" id="live" aria-live="polite">
+<section id="record" class="on-night board" aria-live="polite">
   <div class="wrap">
-    <div class="cell"><b><span class="dot"></span><span data-k="status">On watch</span></b><span>engine status</span></div>
-    <div class="cell"><b data-k="pairs">7 / 7</b><span>pools calm right now</span></div>
-    <div class="cell"><b data-k="trades">—</b><span>trades confirmed in 24 h</span></div>
-    <div class="cell"><b data-k="survey">—</b><span>last pool survey</span></div>
-    <small data-k="note">Live from the engine. Counts only: no account, balance or trade details are ever shown here.</small>
+    <span class="livetag"><i></i><span data-k="growthwhen">Live from the engine</span></span>
+    <div class="record">
+      <div class="stat"><b data-k="atwork">&mdash;</b><p>HIVE at work in members' accounts</p><small>&nbsp;</small></div>
+      <div class="stat"><b data-k="profit">&mdash;</b><p>HIVE profit earned for members</p><small data-k="profitsplit">&nbsp;</small></div>
+      <div class="stat"><b data-k="refs">&mdash;</b><p>HIVE paid in referral rewards</p><small>1% of every profit</small></div>
+      <div class="stat"><b data-k="closed">280+</b><p>trades closed in profit</p><small data-k="lossline">0 at a loss</small></div>
+    </div>
+    <div class="watchrow"><span><i class="dot"></i><b data-k="status">On watch</b> every minute</span><span><b data-k="pairs">&mdash;</b> pools calm</span><span><b data-k="trades">&mdash;</b> trades in 24 h</span></div>
+    <p class="footnote">Totals since August 2026. Members keep their own accounts and keys; past results don't promise future ones.</p>
   </div>
-</div>
+</section>
 
 <section id="why">
   <div class="wrap">
@@ -517,20 +526,6 @@ footer .wrap{padding-block:26px 34px;display:flex;justify-content:space-between;
   </div>
 </section>
 
-<section id="record" class="on-night">
-  <div class="wrap">
-    <span class="eyebrow">The logbook</span>
-    <h2>Growing in the open</h2>
-    <span class="livetag"><i></i><span data-k="growthwhen">Live from the engine</span></span>
-    <div class="record">
-      <div class="stat"><b data-k="atwork">&mdash;</b><p>HIVE at work in members' own accounts, valued at today's pool prices</p><small>&nbsp;</small></div>
-      <div class="stat"><b data-k="profit">&mdash;</b><p>HIVE of profit earned for members since August 2026</p><small data-k="profitsplit">&nbsp;</small></div>
-      <div class="stat"><b data-k="refs">&mdash;</b><p>HIVE in referral rewards: 1% of every profit goes to whoever brought the account aboard</p><small>&nbsp;</small></div>
-      <div class="stat"><b data-k="closed">280+</b><p>trades closed in profit, every one of them checked against the chain</p><small data-k="lossline">0 closed at a loss</small></div>
-    </div>
-    <p class="footnote">Members keep their SWAP.HIVE in their own Hive accounts with their own keys; nothing is pooled or deposited with us. Totals include the engine's earlier per-account versions since August 2026. Open positions can sit below their cost while the engine waits for a better price, and past results don't promise future ones.</p>
-  </div>
-</section>
 
 <section id="faq">
   <div class="wrap">
@@ -630,7 +625,7 @@ footer .wrap{padding-block:26px 34px;display:flex;justify-content:space-between;
     const step = (t) => { const x = Math.min(1, (t - t0) / dur); const e = 1 - Math.pow(1 - x, 3); el.textContent = fmt(from + (to - from) * e); if (x < 1) requestAnimationFrame(step); };
     requestAnimationFrame(step);
   };
-  let rec = document.getElementById('record'); let seen = !('IntersectionObserver' in window); let last = null;
+  let rec = document.getElementById('record'); let seen = true; let last = null;
   const paint = () => {
     const p = last; if (!p) return;
     set('status', p.watching ? 'On watch' : 'Resting');
@@ -639,7 +634,7 @@ footer .wrap{padding-block:26px 34px;display:flex;justify-content:space-between;
     if (p.lastSurvey) { const m = Math.max(0, Math.round((Date.now() - Date.parse(p.lastSurvey)) / 60000)); set('survey', m < 1 ? 'just now' : `${m} min ago`); }
     if (!seen) return;
     if (p.closedTotal) set('closed', p.closedTotal.toLocaleString('en-US'));
-    if (p.closedAtLoss !== undefined) set('lossline', `${p.closedAtLoss} closed at a loss`);
+    if (p.closedAtLoss !== undefined) set('lossline', `${p.closedAtLoss} at a loss`);
     if (p.hiveAtWork != null) roll('atwork', p.hiveAtWork);
     if (p.memberProfit != null) { roll('profit', p.memberProfit); set('profitsplit', `${fmt(p.paidToMembers)} paid out · ${fmt(p.compounded)} compounding`); }
     if (p.referralRewards != null) roll('refs', p.referralRewards);
