@@ -148,6 +148,8 @@ header.top{position:sticky;top:0;z-index:10;background:rgba(11,16,38,.92);backdr
 .log .k{font:400 9px/1.6 var(--chip);color:var(--ink3);text-transform:uppercase;letter-spacing:.04em}
 .log .v{font:700 26px/1.15 var(--display);margin-top:6px}
 .log .note{color:var(--ink3);font-size:13px;margin-top:14px}
+.log .v .u{font:400 9px/1 var(--chip);color:var(--ink3);margin-left:6px;letter-spacing:.02em}
+.log .v .l2{display:block;margin-top:4px}
 @media (max-width:860px){.log .pxbox{grid-template-columns:repeat(3,1fr)}.log .cell:first-child{grid-column:1/-1}.log .cell:nth-child(2){border-left:0}.log .cell{border-top:4px solid var(--night2)}.log .cell:first-child{border-top:0}}
 @media (max-width:560px){.log .cell{padding:16px 12px}.log .cell:first-child{padding:18px 16px}.log .v{font-size:22px}}
 
@@ -467,8 +469,9 @@ footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
       $('lamp').className = 'lamp on'; $('st').textContent = 'On watch';
       $('book').textContent = n(p.wpixaInPort, 1);
       $('trips').textContent = n(p.roundTrips, 0);
-      $('pool').textContent = n(p.liquidityAdded.wpixa, 2);
-      $('lognote').textContent = '+' + n(p.wpixaFromRoundTrips, 2) + ' WPIXA earned from round trips since ' + p.since + ' · liquidity added: ' + n(p.liquidityAdded.wpixa, 2) + ' WPIXA + ' + n(p.liquidityAdded.hive, 2) + ' HIVE, ' + n(p.poolSharePct, 3) + '% of the pool' + (p.lastMove ? ' · last move ' + p.lastMove.replace('T', ' ') : '') + '. Live from the engine, totals only.';
+      var L = $('pool'); L.textContent = '';
+      [[p.liquidityAdded.wpixa, 'WPIXA'], [p.liquidityAdded.hive, 'SWAP.HIVE']].forEach(function (x, i) { var row = document.createElement('span'); if (i) row.className = 'l2'; row.textContent = Number(x[0]).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); var u = document.createElement('span'); u.className = 'u'; u.textContent = x[1]; row.appendChild(u); L.appendChild(row); });
+      $('lognote').textContent = '+' + n(p.wpixaFromRoundTrips, 2) + ' WPIXA earned from round trips since ' + p.since + ' · ' + n(p.poolSharePct, 3) + '% of the pool owned' + (p.lastMove ? ' · last move ' + p.lastMove.replace('T', ' ') : '') + '. Live from the engine, totals only.';
     }).catch(function () { $('st').textContent = 'Lamp flickering'; });
   };
   load(); setInterval(load, 60000);
