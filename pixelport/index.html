@@ -207,6 +207,16 @@ footer{padding:40px 0 56px;color:var(--ink3);font-size:13px;border-top:4px solid
 footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* readability (2 Dec): numbers and small labels in the clear mono font; the pixel font only where it is big */
+h1,h2,h3,.brand,.nav ul a,summary,.log .v{font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+.log .v{font:600 24px/1.2 var(--body);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.log .cell:first-child .v{font:700 24px/1.15 var(--display)}
+.log .k{font:600 11px/1.5 var(--body);letter-spacing:.08em}
+.log .v .u{font:600 11px/1 var(--body);letter-spacing:.06em}
+.side .tag{font:600 11px/1 var(--body);letter-spacing:.08em;text-transform:uppercase}
+.frames b{font:600 15px/1.35 var(--body)}
+.chip{font-size:11px}
+@media (max-width:560px){.log .v{font-size:20px}}
 </style>
 </head>
 <body>
