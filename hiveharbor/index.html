@@ -199,11 +199,15 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 @media (max-width:860px){.creed{grid-template-columns:minmax(0,1fr)}}
 
 /* record */
-.record{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.record{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+@media (max-width:1040px){.record{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.stat small{display:block;margin-top:10px;font:600 .8rem var(--mono);color:var(--honey);opacity:.85;min-height:1em}
+.livetag{display:inline-flex;align-items:center;gap:8px;font:600 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--on-night-2);margin-top:10px}
+.livetag i{width:8px;height:8px;border-radius:50%;background:#5fd38b;box-shadow:0 0 0 4px rgba(95,211,139,.18)}
 .stat{background:var(--night-2);border:1px solid var(--night-3);border-radius:var(--radius);padding:26px;min-width:0}
 .stat b{display:block;font:800 clamp(2.4rem,5vw,3.4rem)/1 var(--display);color:var(--honey);font-variant-numeric:tabular-nums}
 .stat p{color:var(--on-night-2);margin:12px 0 0;font-size:.95rem}
-@media (max-width:760px){.record{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.record{grid-template-columns:minmax(0,1fr)}}
 .footnote{font-size:.85rem;color:var(--on-night-2);margin-top:20px}
 
 /* faq */
@@ -488,7 +492,7 @@ footer .wrap{padding-block:26px 34px;display:flex;justify-content:space-between;
       <div class="guard"><div class="lamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8c3-2 5-2 8 0s5 2 8 0 3-1 4 0"/><path d="M2 14c3-2 5-2 8 0s5 2 8 0 3-1 4 0"/><path d="M12 18v4"/></svg></div><div><h3>Only deep water</h3><p>We trade a hand-picked set of Hive-Engine's deepest pools. A pool that gets too shallow is closed to new buys.</p></div></div>
       <div class="guard"><div class="lamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg></div><div><h3>A way out before every buy</h3><p>Before each buy, the engine stress-tests whether every client together could still sell out cheaply, even if the pool shrank sharply. If not, it doesn't buy.</p></div></div>
       <div class="guard"><div class="lamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></div><div><h3>Reads the pool, not the panic</h3><p>It tells an investor quietly withdrawing liquidity apart from a real sell-off. One just makes trades smaller; the other stops new buys at once.</p></div></div>
-      <div class="guard"><div class="lamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16"/><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></div><div><h3>Bridged coins checked against the world</h3><p>Tokens like SWAP.BTC are compared with live market prices. If one drifts away from its real coin, buying stops.</p></div></div>
+      <div class="guard"><div class="lamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16"/><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></div><div><h3>Bridges checked at the source</h3><p>A bridged coin is only as good as what its bridge holds. Every hour the engine checks on-chain who issues each token and, where it's public, the coins held behind it. If the backing slips or a token is flagged, buying stops at once.</p></div></div>
       <div class="guard"><div class="lamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/></svg></div><div><h3>Spots sudden token floods</h3><p>A sudden jump in a token's supply pauses that pair before new coins can water down your position.</p></div></div>
       <div class="guard"><div class="lamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><div><h3>No single pair can sink the ship</h3><p>Each pair may hold only a small part of your account. Even if a pair failed completely, the damage stays contained.</p></div></div>
       <div class="guard wide"><div class="lamp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div><div><h3>A human on the bridge</h3><p>A troubled pair is first watched, then paused, then frozen. Only the operator can unfreeze it, and an emergency exit at a loss happens only on hard evidence and his own confirmation. Everything else, the engine handles by itself.</p></div></div>
@@ -516,13 +520,15 @@ footer .wrap{padding-block:26px 34px;display:flex;justify-content:space-between;
 <section id="record" class="on-night">
   <div class="wrap">
     <span class="eyebrow">The logbook</span>
-    <h2>The record so far</h2>
+    <h2>Growing in the open</h2>
+    <span class="livetag"><i></i><span data-k="growthwhen">Live from the engine</span></span>
     <div class="record">
-      <div class="stat"><b data-k="closed">280+</b><p>trades closed across our accounts since August 2026, counting live</p></div>
-      <div class="stat"><b data-k="losses">0</b><p>closed at a loss. Positions close only once they're in profit</p></div>
-      <div class="stat"><b>24/7</b><p>watch, every minute, on every live account</p></div>
+      <div class="stat"><b data-k="atwork">&mdash;</b><p>HIVE at work in members' own accounts, valued at today's pool prices</p><small>&nbsp;</small></div>
+      <div class="stat"><b data-k="profit">&mdash;</b><p>HIVE of profit earned for members since August 2026</p><small data-k="profitsplit">&nbsp;</small></div>
+      <div class="stat"><b data-k="refs">&mdash;</b><p>HIVE in referral rewards: 1% of every profit goes to whoever brought the account aboard</p><small>&nbsp;</small></div>
+      <div class="stat"><b data-k="closed">280+</b><p>trades closed in profit, every one of them checked against the chain</p><small data-k="lossline">0 closed at a loss</small></div>
     </div>
-    <p class="footnote">Open positions can sit below their cost while the engine waits for a better price, and past results don't promise future ones.</p>
+    <p class="footnote">Members keep their SWAP.HIVE in their own Hive accounts with their own keys; nothing is pooled or deposited with us. Totals include the engine's earlier per-account versions since August 2026. Open positions can sit below their cost while the engine waits for a better price, and past results don't promise future ones.</p>
   </div>
 </section>
 
@@ -537,6 +543,7 @@ footer .wrap{padding-block:26px 34px;display:flex;justify-content:space-between;
       <details><summary>How do I get paid?</summary><p>40% of each profit is sent to the Hive account you choose, as SWAP.HIVE. Small amounts are gathered and sent together, so your wallet isn't flooded with dust.</p></details>
       <details><summary>Can I leave?</summary><p>Yes. It's your account and your owner key. Tell us, and your account comes off the engine.</p></details>
       <details><summary>Which tokens does it trade?</summary><p>A short list of deep Hive-Engine pools paired with SWAP.HIVE, chosen for liquidity and watched every hour. A pair joins the list only after it has proven itself.</p></details>
+      <details><summary>Do you pay for referrals?</summary><p>Yes. Bring someone aboard and you earn 1% of every profit their account makes, for as long as it trades with us. It's paid in SWAP.HIVE together with the regular payouts. Just ask them to mention you when they request their invite.</p></details>
       <details><summary>Is this financial advice?</summary><p>No. Crypto prices move and pools can fail, and you can lose money. HiveHarbor is built to manage those risks, not to remove them. Only deposit what you're comfortable leaving to work.</p></details>
     </div>
   </div>
@@ -558,6 +565,7 @@ footer .wrap{padding-block:26px 34px;display:flex;justify-content:space-between;
         <li>50% compounds · 40% to you · 10% fee</li>
         <li>Your own account, your owner key</li>
         <li>Trading every minute from day one</li>
+        <li>Refer a friend: earn 1% of every profit they make</li>
       </ul>
     </div>
   </div>
@@ -610,19 +618,39 @@ footer .wrap{padding-block:26px 34px;display:flex;justify-content:space-between;
     document.querySelectorAll('.chart').forEach((el) => io.observe(el));
   }
 
-  // live pulse from the engine (counts only)
+  // live pulse from the engine: counts and totals only, refreshed every minute
   const set = (k, v) => { const el = document.querySelector(`[data-k="${k}"]`); if (el) el.textContent = v; };
-  fetch('https://hiveharbor.dlmmqb.workers.dev/pulse', { cache: 'no-store' })
+  const fmt = (n) => (n >= 1000 ? Math.round(n).toLocaleString('en-US') : n.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
+  const shown = {};
+  const roll = (k, to) => { // count up from the last value shown, so growth is visible
+    const el = document.querySelector(`[data-k="${k}"]`); if (!el || !(to >= 0)) return;
+    const from = shown[k] ?? 0; shown[k] = to;
+    if (reduce || from === to) { el.textContent = fmt(to); return; }
+    const t0 = performance.now(); const dur = from ? 900 : 1600;
+    const step = (t) => { const x = Math.min(1, (t - t0) / dur); const e = 1 - Math.pow(1 - x, 3); el.textContent = fmt(from + (to - from) * e); if (x < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  let rec = document.getElementById('record'); let seen = !('IntersectionObserver' in window); let last = null;
+  const paint = () => {
+    const p = last; if (!p) return;
+    set('status', p.watching ? 'On watch' : 'Resting');
+    set('pairs', `${p.pairsCalm} / ${p.pairsTotal}`);
+    set('trades', String(p.tradesConfirmed24h));
+    if (p.lastSurvey) { const m = Math.max(0, Math.round((Date.now() - Date.parse(p.lastSurvey)) / 60000)); set('survey', m < 1 ? 'just now' : `${m} min ago`); }
+    if (!seen) return;
+    if (p.closedTotal) set('closed', p.closedTotal.toLocaleString('en-US'));
+    if (p.closedAtLoss !== undefined) set('lossline', `${p.closedAtLoss} closed at a loss`);
+    if (p.hiveAtWork != null) roll('atwork', p.hiveAtWork);
+    if (p.memberProfit != null) { roll('profit', p.memberProfit); set('profitsplit', `${fmt(p.paidToMembers)} paid out · ${fmt(p.compounded)} compounding`); }
+    if (p.referralRewards != null) roll('refs', p.referralRewards);
+    set('growthwhen', `Live from the engine · updated ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`);
+  };
+  if (!seen) { const o = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { seen = true; o.disconnect(); paint(); } }, { threshold: 0.25 }); o.observe(rec); }
+  const pull = () => fetch('https://hiveharbor.dlmmqb.workers.dev/pulse', { cache: 'no-store' })
     .then((r) => (r.ok ? r.json() : Promise.reject()))
-    .then((p) => {
-      set('status', p.watching ? 'On watch' : 'Resting');
-      set('pairs', `${p.pairsCalm} / ${p.pairsTotal}`);
-      set('trades', String(p.tradesConfirmed24h));
-      if (p.closedTotal) set('closed', p.closedTotal.toLocaleString('en-US'));
-      if (p.closedAtLoss !== undefined) set('losses', String(p.closedAtLoss));
-      if (p.lastSurvey) { const m = Math.max(0, Math.round((Date.now() - Date.parse(p.lastSurvey)) / 60000)); set('survey', m < 1 ? 'just now' : `${m} min ago`); }
-    })
-    .catch(() => set('note', 'Live numbers load on the public site. The engine itself keeps watch either way.'));
+    .then((p) => { last = p; paint(); })
+    .catch(() => { if (!last) set('note', 'Live numbers load on the public site. The engine itself keeps watch either way.'); });
+  pull(); setInterval(() => { if (!document.hidden) pull(); }, 60000);
 })();
 </script>
 </body>
